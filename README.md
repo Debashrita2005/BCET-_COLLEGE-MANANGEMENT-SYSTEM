@@ -1,67 +1,68 @@
-# 🎓 College Management System (CMS)
+# 🎓 College Management System
 
-### Bengal College of Engineering & Technology
+A web-based College Management System developed using **Python and Django** for Bengal College of Engineering & Technology (BCET).
 
-A web-based **College Management System** developed using Django to simplify and digitalize academic and administrative activities. The platform provides a centralized environment where students, faculty members, and administrators can manage academic information, attendance, assignments, examinations, notices, and other institutional activities.
+The system aims to simplify college administration and academic activities through a centralized platform for students, faculty, and administrators.
 
-The system follows a role-based access control (RBAC) approach, ensuring that each user can access functionalities according to their assigned role.
+## ✨ Features
+
+- **Student Portal:** Registration, profile, attendance, marks, assignments and fee details.
+- **Faculty Portal:** Student management, attendance, marks and assignments.
+- **Admin Portal:** Manage students, teachers, departments, courses and users.
+- **Academic Management:** Subjects, semesters and timetables.
+- **Notice Management:** Publish important announcements and updates.
+- **Role-Based Authentication:** Separate access for students, faculty and administrators.
+
+## 🛠️ Tech Stack
+
+- Python
+- Django
+- HTML5 & CSS3
+- JavaScript
+- Bootstrap
+- SQLite / Configured Database
+
+## ⚙️ Installation
+
+```bash
+git clone https://github.com/your-username/college-management-system.git
+
+cd college-management-system
+
+python -m venv .venv
+
+.venv\Scripts\activate
+
+pip install -r requirements.txt
+
+python manage.py migrate
+
+python manage.py runserver
+```
+
+Open `http://127.0.0.1:8000/` in your browser.
+
+## 🎯 Objective
+
+To digitalize college management, reduce paperwork, simplify academic record maintenance, and improve communication between students, faculty, and administrators.
+
+## 🚀 Future Enhancements
+
+- Online fee payment
+- Email notifications
+- Academic performance analytics
+- Mobile-friendly interface
+- Google Classroom integration
+
+## 👨‍💻 Project Information
+
+**Institution:** Bengal College of Engineering & Technology (BCET)  
+**Department:** Computer Science & Engineering  
+**Project:** College Management System  
+**Backend:** Python & Django
 
 ---
 
-## 🌟 Project Overview
+⭐ If you like this project, consider giving it a star!
 
-The College Management System aims to reduce manual administrative work and improve communication between students, teachers, and college administration.
-
-It provides separate portals for:
-
-- **Students:** Access academic information, attendance, marks, assignments, notices, and fee details.
-- **Faculty/Teachers:** Manage student records, attendance, assignments, marks, and academic activities.
-- **Administrators:** Manage students, teachers, departments, courses, and institutional information.
-
----
-
-## ✨ Key Features
-
-### 1. Authentication & User Management
-- Separate login portals for Students, Faculty, and Administrators.
-- Individual student and faculty registration.
-- Secure password management.
-- Role-Based Access Control (RBAC).
-- Password reset functionality.
-- User profile management.
-
-### 2. Student Management
-- Individual student registration.
-- Student profile management.
-- College roll number and university roll number management.
-- Department, course, and semester allocation.
-- Guardian and contact information.
-- Student record management.
-
-### 3. Faculty Management
-- Faculty registration and management.
-- Faculty identification.
-- Department allocation.
-- Faculty profile management.
-- Academic responsibility management.
-
-### 4. Academic Management
-- Department management.
-- Course and subject management.
-- Semester-wise academic organization.
-- Subject and faculty allocation.
-
-### 5. Attendance Management
-- Create attendance sessions.
-- Record student attendance.
-- Maintain present and absent records.
-- Subject-wise attendance tracking.
-- Attendance history management.
-
-### 6. Examination & Marks Management
-- Manage student marks.
-- Maintain academic performance records.
-- Grade and result management.
-
-### 7. Assignment Management
-- Create and
+**Built with ❤️ using Python and Django.**
