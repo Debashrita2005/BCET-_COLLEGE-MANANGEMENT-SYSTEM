@@ -144,6 +144,10 @@ else:
         }
     }
 
+# Use signed-cookie sessions on Vercel only when falling back to ephemeral /tmp SQLite
+if IS_VERCEL and DATABASES['default']['ENGINE'] == 'django.db.backends.sqlite3':
+    SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
+
 # Password validation - 100% User Choice (no forced complexity or similarity restrictions)
 AUTH_PASSWORD_VALIDATORS = []
 

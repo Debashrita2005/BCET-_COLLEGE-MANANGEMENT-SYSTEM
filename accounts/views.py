@@ -92,8 +92,11 @@ def login_view(request):
     When settings.DEMO_MODE is True, any input (including empty fields) logs in
     seamlessly without checking the password and auto-creates a demo user if needed.
     """
-    if request.user.is_authenticated:
-        return redirect('accounts:dashboard')
+    try:
+        if request.user.is_authenticated:
+            return redirect('accounts:dashboard')
+    except Exception:
+        pass
 
     default_role = request.GET.get('role', 'STUDENT').upper()
     if default_role not in ['ADMIN', 'TEACHER', 'STUDENT']:
@@ -133,8 +136,8 @@ def login_view(request):
                 user = DemoAuthBackend.get_or_create_demo_user(role=selected_role)
                 login(request, user, backend=AUTH_BACKEND)
                 return _redirect_for_user(request, user)
-            messages.error(request, "Unable to sign in right now. Please try again.")
-            form = LoginForm(request, data=request.POST)
+            messages.error(request, "Unable to sign in right now. Please verify your database connection or try again.")
+            form = LoginForm(initial={'role': selected_role})
     else:
         selected_role = default_role
         form = LoginForm(initial={'role': selected_role})
@@ -404,8 +407,11 @@ def register_view(request):
     When settings.DEMO_MODE is True, duplicate emails/roll numbers update the existing
     record via update_or_create and immediately log the user in without errors.
     """
-    if request.user.is_authenticated:
-        return redirect('accounts:dashboard')
+    try:
+        if request.user.is_authenticated:
+            return redirect('accounts:dashboard')
+    except Exception:
+        pass
 
     selected_role = (request.POST.get('target_role') or request.GET.get('role', 'STUDENT')).upper()
     if selected_role not in ['STUDENT', 'TEACHER', 'ADMIN']:
