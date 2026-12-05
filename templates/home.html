@@ -1,0 +1,1798 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bengal College of Engineering &amp; Technology | College Management System</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{% static 'images/bcet_logo_clean.png' %}">
+
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons 1.11.3 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom Theme & Nav Button Styles -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        :root {
+            --topbar-navy: #0F3870;
+            --primary-navy: #0A2540;
+            --brand-blue: #0284C7;
+            --azure-blue: #0098E4;
+            --royal-blue: #0066CC;
+            --light-sky: #E0F2FE;
+            --soft-sky: #F0F9FF;
+            --border-light: #E2E8F0;
+            --text-dark: #0A2540;
+            --text-muted: #64748B;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #F8FAFD;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* -------------------------------------------------------------
+           0. TOP CONTACT BAR (Dark Navy with WhatsApp, Phone, Email)
+           ------------------------------------------------------------- */
+        .top-contact-bar {
+            background-color: var(--topbar-navy);
+            color: #FFFFFF;
+            font-size: 0.78rem;
+            padding: 0.42rem 0;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+        }
+
+        .top-contact-bar a {
+            color: #FFFFFF;
+            text-decoration: none;
+            transition: color 0.18s ease;
+        }
+
+        .top-contact-bar a:hover {
+            color: #7DD3FC;
+        }
+
+        .top-contact-divider {
+            color: rgba(255, 255, 255, 0.45);
+            margin: 0 0.85rem;
+            font-weight: 300;
+        }
+
+        /* -------------------------------------------------------------
+           1. SITE NAVBAR / HEADER
+           ------------------------------------------------------------- */
+        .site-header {
+            background-color: #FFFFFF;
+            border-bottom: 1px solid #EDF4FA;
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .header-brand-link {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .header-logo-img {
+            height: 48px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .header-brand-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--primary-navy);
+            line-height: 1.15;
+            letter-spacing: -0.015em;
+        }
+
+        .header-brand-subtitle {
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: #64748B;
+            line-height: 1.25;
+            margin-top: 1px;
+        }
+
+        .header-divider {
+            width: 1px;
+            height: 38px;
+            background-color: #CBD5E1;
+            margin: 0 1.25rem;
+        }
+
+        .navbar-nav .nav-link {
+            color: #334155;
+            font-size: 0.92rem;
+            font-weight: 500;
+            padding: 0.45rem 0.85rem;
+            transition: color 0.18s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--royal-blue);
+        }
+
+        /* Active Home Pill */
+        .nav-pill-active {
+            background-color: #D7F1FE !important;
+            color: #0284C7 !important;
+            font-weight: 700 !important;
+            border-radius: 50px !important;
+            padding: 0.42rem 1.15rem !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        /* Header Login Pill Button */
+        .btn-header-login {
+            background-color: var(--azure-blue);
+            color: #FFFFFF !important;
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 0.48rem 1.45rem;
+            border-radius: 50px;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            box-shadow: 0 4px 14px rgba(0, 152, 228, 0.32);
+            transition: all 0.22s ease;
+            text-decoration: none;
+        }
+
+        .btn-header-login:hover {
+            background-color: #0087cb;
+            transform: translateY(-1.5px);
+            box-shadow: 0 6px 18px rgba(0, 152, 228, 0.45);
+            color: #FFFFFF !important;
+        }
+
+        /* -------------------------------------------------------------
+           2. HERO SECTION (Waves & Administrative Block Image)
+           ------------------------------------------------------------- */
+        .hero-section {
+            position: relative;
+            background: linear-gradient(135deg, #E6F5FE 0%, #D8EEFD 45%, #E6F5FE 80%, #F0F9FF 100%);
+            padding: 3.5rem 0 3rem;
+            overflow: hidden;
+        }
+
+        /* Fluid Left Decorative Waves */
+        .hero-wave-left {
+            position: absolute;
+            top: -10%;
+            left: -8%;
+            width: 480px;
+            height: 480px;
+            background: radial-gradient(circle, rgba(186, 230, 253, 0.75) 0%, rgba(224, 242, 254, 0.4) 55%, transparent 75%);
+            border-radius: 45% 55% 70% 30% / 40% 60% 40% 60%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-wave-accent {
+            position: absolute;
+            bottom: -15%;
+            left: 20%;
+            width: 520px;
+            height: 380px;
+            background: radial-gradient(circle, rgba(125, 211, 252, 0.35) 0%, transparent 70%);
+            border-radius: 60% 40% 30% 70% / 50% 30% 70% 50%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-content-col {
+            position: relative;
+            z-index: 3;
+            padding-right: 1.5rem;
+        }
+
+        /* Hero Badge Pill */
+        .hero-badge-pill {
+            display: inline-block;
+            background-color: #FFFFFF;
+            color: var(--primary-navy);
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 0.42rem 1.15rem;
+            border-radius: 50px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            margin-bottom: 1.15rem;
+        }
+
+        .hero-main-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-navy);
+            letter-spacing: -0.025em;
+            line-height: 1.12;
+            margin-bottom: 0.35rem;
+        }
+
+        .hero-tagline {
+            font-size: 1.55rem;
+            font-weight: 700;
+            font-style: italic;
+            color: #0284C7;
+            margin-bottom: 1.15rem;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-description {
+            font-size: 0.98rem;
+            line-height: 1.65;
+            color: #475569;
+            max-width: 480px;
+            margin-bottom: 2rem;
+        }
+
+        /* Hero Action Buttons */
+        .btn-explore-college {
+            background-color: var(--royal-blue);
+            color: #FFFFFF !important;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 0.72rem 1.65rem;
+            border-radius: 50px;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            box-shadow: 0 8px 20px rgba(0, 102, 204, 0.32);
+            transition: all 0.22s ease;
+            text-decoration: none;
+        }
+
+        .btn-explore-college:hover {
+            background-color: #0052a3;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0, 102, 204, 0.42);
+        }
+
+        .btn-access-portal {
+            background-color: #FFFFFF;
+            color: var(--primary-navy) !important;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 0.72rem 1.65rem;
+            border-radius: 50px;
+            border: 1.5px solid #CBD5E1;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: all 0.22s ease;
+            text-decoration: none;
+        }
+
+        .btn-access-portal:hover {
+            background-color: #F8FAFC;
+            border-color: #94A3B8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Hero Building Image Container */
+        .hero-building-container {
+            position: relative;
+            z-index: 2;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 16px 36px -8px rgba(10, 37, 64, 0.14);
+            border: 2px solid #FFFFFF;
+            height: 100%;
+            background: #FFFFFF;
+        }
+
+        .hero-building-img {
+            width: 100%;
+            height: 100%;
+            min-height: 270px;
+            max-height: 310px;
+            object-fit: cover;
+            display: block;
+            border-radius: 22px;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-building-container:hover .hero-building-img {
+            transform: scale(1.03);
+        }
+
+        /* -------------------------------------------------------------
+           3. FOUR PORTAL CARDS
+           ------------------------------------------------------------- */
+        .portal-cards-wrapper {
+            margin-top: -1.75rem;
+            position: relative;
+            z-index: 10;
+            padding-bottom: 2.25rem;
+        }
+
+        .portal-card {
+            background: #FFFFFF;
+            border: 1.5px solid #D8EEFD;
+            border-radius: 18px;
+            padding: 1.15rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--text-dark);
+            box-shadow: 0 8px 24px -6px rgba(0, 152, 228, 0.08);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 100%;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-4px);
+            border-color: #7DD3FC;
+            box-shadow: 0 14px 28px -4px rgba(0, 152, 228, 0.18);
+            color: var(--text-dark);
+        }
+
+        .portal-card-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: #DDF2FD;
+            color: var(--azure-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45rem;
+            flex-shrink: 0;
+            transition: all 0.25s ease;
+        }
+
+        .portal-card:hover .portal-card-icon-box {
+            background: var(--azure-blue);
+            color: #FFFFFF;
+            transform: scale(1.06);
+        }
+
+        .portal-card-title {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--primary-navy);
+            margin-bottom: 0.2rem;
+            line-height: 1.2;
+        }
+
+        .portal-card-desc {
+            font-size: 0.76rem;
+            color: #64748B;
+            margin: 0;
+            line-height: 1.35;
+        }
+
+        .portal-card-arrow {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #EFF8FF;
+            color: var(--azure-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            margin-left: auto;
+            transition: all 0.22s ease;
+        }
+
+        .portal-card:hover .portal-card-arrow {
+            background: var(--azure-blue);
+            color: #FFFFFF;
+            transform: translateX(3px);
+        }
+
+        /* -------------------------------------------------------------
+           4. MIDDLE SECTION: LATEST NOTICES & OUR DEPARTMENTS
+           ------------------------------------------------------------- */
+        .main-content-section {
+            padding: 1.5rem 0 3.5rem;
+        }
+
+        .section-header-title {
+            font-size: 1.28rem;
+            font-weight: 800;
+            color: var(--primary-navy);
+            letter-spacing: -0.015em;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-view-all-link {
+            color: var(--royal-blue);
+            font-size: 0.86rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            transition: gap 0.2s ease;
+        }
+
+        .section-view-all-link:hover {
+            gap: 0.45rem;
+            color: #004d99;
+        }
+
+        /* Notices Card Container */
+        .notices-container-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 18px;
+            padding: 0.85rem;
+            box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.04);
+        }
+
+        .notice-list-item {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 0.75rem 0.65rem;
+            border-radius: 12px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid #F1F5F9;
+        }
+
+        .notice-list-item:last-child {
+            border-bottom: none;
+        }
+
+        .notice-list-item:hover {
+            background-color: #F8FAFD;
+            transform: translateX(3px);
+            color: inherit;
+        }
+
+        .notice-icon-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: #EBF7FE;
+            color: var(--azure-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+
+        .notice-badge-new {
+            background-color: var(--azure-blue);
+            color: #FFFFFF;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 0.18rem 0.55rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin-right: 0.45rem;
+        }
+
+        .notice-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--primary-navy);
+            margin-bottom: 0.15rem;
+            line-height: 1.3;
+        }
+
+        .notice-meta {
+            font-size: 0.75rem;
+            color: #64748B;
+        }
+
+        .notice-chevron {
+            color: var(--brand-blue);
+            font-size: 1rem;
+            margin-left: auto;
+            flex-shrink: 0;
+            opacity: 0.85;
+            transition: transform 0.2s ease;
+        }
+
+        .notice-list-item:hover .notice-chevron {
+            transform: translateX(3px);
+            opacity: 1;
+        }
+
+        /* -------------------------------------------------------------
+           5. DEPARTMENT GRID CARDS (Row of 7 Cards)
+           ------------------------------------------------------------- */
+        .dept-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.65rem;
+        }
+
+        .dept-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 1rem 0.45rem;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: all 0.22s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 120px;
+        }
+
+        .dept-card:hover {
+            transform: translateY(-3px);
+            border-color: #38BDF8;
+            box-shadow: 0 8px 20px -3px rgba(2, 132, 199, 0.15);
+            color: var(--royal-blue);
+        }
+
+        .dept-icon {
+            font-size: 1.65rem;
+            color: var(--brand-blue);
+            margin-bottom: 0.65rem;
+            transition: transform 0.25s ease;
+        }
+
+        .dept-card:hover .dept-icon {
+            transform: scale(1.12);
+        }
+
+        .dept-title {
+            font-size: 0.74rem;
+            font-weight: 700;
+            line-height: 1.25;
+            color: var(--primary-navy);
+            margin: 0;
+        }
+
+        .dept-card:hover .dept-title {
+            color: var(--royal-blue);
+        }
+
+        /* -------------------------------------------------------------
+           6. FOOTER
+           ------------------------------------------------------------- */
+        .site-footer {
+            background: linear-gradient(180deg, #F0F8FE 0%, #DCEFFC 100%);
+            position: relative;
+            padding-top: 2.5rem;
+            color: var(--text-dark);
+        }
+
+        .footer-brand-title {
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: var(--primary-navy);
+            line-height: 1.2;
+        }
+
+        .footer-brand-subtitle {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--brand-blue);
+        }
+
+        .footer-column-heading {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--primary-navy);
+            margin-bottom: 1.15rem;
+            letter-spacing: -0.01em;
+        }
+
+        .footer-links-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links-list li {
+            margin-bottom: 0.55rem;
+        }
+
+        .footer-links-list a {
+            color: #334155;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .footer-links-list a:hover {
+            color: var(--royal-blue);
+            transform: translateX(2px);
+        }
+
+        .footer-contact-item {
+            font-size: 0.84rem;
+            color: #334155;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.55rem;
+            margin-bottom: 0.75rem;
+            line-height: 1.45;
+        }
+
+        .footer-contact-item i {
+            color: var(--brand-blue);
+            font-size: 1rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* Social Icon Buttons */
+        .social-link-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #E1F1FD;
+            color: var(--azure-blue);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            text-decoration: none;
+            transition: all 0.22s ease;
+        }
+
+        .social-link-btn:hover {
+            background: var(--azure-blue);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+
+        /* Copyright Bar */
+        .footer-bottom-bar {
+            border-top: 1px solid rgba(2, 132, 199, 0.18);
+            padding: 1.25rem 0;
+            margin-top: 2rem;
+            font-size: 0.82rem;
+            color: #475569;
+        }
+
+        .footer-bottom-bar a {
+            color: #475569;
+            text-decoration: none;
+            margin-left: 0.5rem;
+            transition: color 0.18s ease;
+        }
+
+        .footer-bottom-bar a:hover {
+            color: var(--royal-blue);
+        }
+
+        /* -------------------------------------------------------------
+           Responsive Screen Size Adaptation & Media Queries
+           ------------------------------------------------------------- */
+        .container-xl {
+            width: 100% !important;
+            max-width: 1440px !important;
+            padding-left: clamp(1rem, 2.5vw, 2.25rem) !important;
+            padding-right: clamp(1rem, 2.5vw, 2.25rem) !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+        }
+
+        @media (max-width: 1199.98px) {
+            .navbar-nav .nav-link {
+                font-size: 0.86rem;
+                padding: 0.35rem 0.55rem;
+            }
+            .header-brand-title {
+                font-size: 1.05rem;
+            }
+            .hero-main-title {
+                font-size: 2.6rem;
+            }
+            .dept-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 991.98px) {
+            .top-contact-bar {
+                font-size: 0.72rem;
+            }
+
+            .header-brand-title {
+                font-size: 0.96rem;
+            }
+
+            .header-brand-subtitle {
+                font-size: 0.62rem;
+            }
+
+            .navbar-nav .nav-link {
+                font-size: 0.82rem;
+                padding: 0.3rem 0.45rem;
+            }
+
+            .btn-header-login {
+                font-size: 0.84rem;
+                padding: 0.36rem 0.95rem;
+            }
+
+            .hero-main-title {
+                font-size: 2.15rem;
+            }
+
+            .hero-tagline {
+                font-size: 1.25rem;
+            }
+
+            .hero-description {
+                font-size: 0.88rem;
+                margin-bottom: 1.35rem;
+            }
+
+            .portal-cards-wrapper {
+                margin-top: -1.25rem;
+            }
+
+            .dept-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .top-contact-bar {
+                display: none;
+            }
+
+            .header-divider {
+                display: none;
+            }
+
+            .hero-section {
+                padding: 2.25rem 0 2rem;
+            }
+
+            .hero-building-container {
+                margin-top: 1.5rem;
+                min-height: 200px;
+            }
+
+            .portal-cards-wrapper {
+                margin-top: 0;
+                padding-top: 1.5rem;
+            }
+
+            .dept-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .site-footer {
+                padding-top: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =============================================================
+         0. TOP CONTACT BAR (Dark Navy with WhatsApp, Phone, Email)
+         ============================================================= -->
+    <div class="top-contact-bar">
+        <div class="container-xl d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <div class="d-flex align-items-center flex-wrap">
+                <span class="me-2"><i class="bi bi-telephone-fill me-1"></i>Contact Us :</span>
+                <span class="d-inline-flex align-items-center gap-1.5">
+                    <i class="bi bi-whatsapp text-success me-1"></i>
+                    <span>9547187777, 9679848800, 7477794700, 0343-2533189</span>
+                </span>
+            </div>
+
+            <div class="d-flex align-items-center">
+                <span class="top-contact-divider d-none d-md-inline">|</span>
+                <a href="mailto:skc@college.edu.in" class="d-inline-flex align-items-center gap-1.5">
+                    <i class="bi bi-envelope-fill me-1"></i>
+                    <span>skc@college.edu.in</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =============================================================
+         1. SITE NAVBAR / HEADER
+         ============================================================= -->
+    <header class="site-header">
+        <nav class="navbar navbar-expand-md py-2.5">
+            <div class="container-fluid px-3 px-md-4 px-xl-5">
+                <!-- Left Brand: BCET Logo & Name -->
+                <a href="{% url 'accounts:home' %}" class="header-brand-link">
+                    <img src="{% static 'images/bcet_logo_clean.png' %}" alt="BCET Logo" class="header-logo-img">
+                    <div>
+                        <div class="header-brand-title">Bengal College of<br>Engineering &amp; Technology</div>
+                        <div class="header-brand-subtitle">Approved by AICTE, New Delhi | ISO 9001:2008 Certified</div>
+                    </div>
+                </a>
+
+                <div class="header-divider d-none d-md-block"></div>
+
+                <!-- Mobile Hamburger Toggle -->
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Center Nav Links & Right Action Button -->
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-md-0 align-items-md-center gap-1">
+                        <!-- Back / Forward Navigation & Active Home Pill -->
+                        <li class="nav-item d-flex align-items-center gap-1 me-1">
+                            <button type="button"
+                                    id="navBackBtn"
+                                    class="btn btn-sm btn-outline-primary rounded-pill btn-nav-history"
+                                    data-bs-toggle="tooltip"
+                                    data-bs-placement="bottom"
+                                    title="Go back"
+                                    aria-label="Go back"
+                                    disabled>
+                                <i class="bi bi-arrow-left"></i>
+                            </button>
+                            <button type="button"
+                                    id="navForwardBtn"
+                                    class="btn btn-sm btn-outline-primary rounded-pill btn-nav-history"
+                                    data-bs-toggle="tooltip"
+                                    data-bs-placement="bottom"
+                                    title="Go forward"
+                                    aria-label="Go forward"
+                                    disabled>
+                                <i class="bi bi-arrow-right"></i>
+                            </button>
+                            <a class="nav-link nav-pill-active" href="{% url 'accounts:home' %}">
+                                <i class="bi bi-house-door-fill"></i>
+                                <span>Home</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#aboutModal" data-bs-toggle="modal">About Us</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Academics
+                            </a>
+                            <ul class="dropdown-menu border-0 shadow-sm rounded-3">
+                                <li><a class="dropdown-item py-2" href="#departments"><i class="bi bi-mortarboard me-2 text-primary"></i>Curriculum &amp; Courses</a></li>
+                                <li><a class="dropdown-item py-2" href="#" data-bs-toggle="modal" data-bs-target="#calendarModal"><i class="bi bi-calendar-check me-2 text-primary"></i>Academic Calendar</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item py-2" href="#notices"><i class="bi bi-file-earmark-ruled me-2 text-primary"></i>Examination Schedule</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Departments
+                            </a>
+                            <ul class="dropdown-menu border-0 shadow-sm rounded-3">
+                                <li><a class="dropdown-item py-2" href="#departments"><i class="bi bi-laptop me-2 text-primary"></i>Computer Science &amp; Engg.</a></li>
+                                <li><a class="dropdown-item py-2" href="#departments"><i class="bi bi-code-slash me-2 text-primary"></i>Information Technology</a></li>
+                                <li><a class="dropdown-item py-2" href="#departments"><i class="bi bi-cpu me-2 text-primary"></i>Electronics &amp; Comm.</a></li>
+                                <li><a class="dropdown-item py-2" href="#departments"><i class="bi bi-gear me-2 text-primary"></i>Mechanical Engineering</a></li>
+                                <li><a class="dropdown-item py-2" href="#departments"><i class="bi bi-bank me-2 text-primary"></i>Civil Engineering</a></li>
+                                <li><a class="dropdown-item py-2" href="#departments"><i class="bi bi-cpu-fill me-2 text-primary"></i>AI &amp; Machine Learning</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#notices">Notices</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contactModal" data-bs-toggle="modal">Contact</a>
+                        </li>
+                    </ul>
+
+                    <!-- Right Authentication Button -->
+                    <div class="d-flex align-items-center gap-2 mt-3 mt-md-0">
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'accounts:dashboard' %}" class="btn-header-login">
+                                <i class="bi bi-speedometer2"></i>
+                                <span>My Dashboard</span>
+                            </a>
+                        {% else %}
+                            <a href="{% url 'accounts:login' %}" class="btn-header-login">
+                                <i class="bi bi-person-fill"></i>
+                                <span>Login</span>
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- =============================================================
+         2. HERO SECTION
+         ============================================================= -->
+    <section class="hero-section">
+        <!-- Ambient Decorative Waves -->
+        <div class="hero-wave-left"></div>
+        <div class="hero-wave-accent"></div>
+
+        <div class="container-xl position-relative" style="z-index: 5;">
+            <div class="row align-items-center g-4">
+                <!-- Left Content Column -->
+                <div class="col-md-6 hero-content-col">
+                    <div class="hero-badge-pill">
+                        COLLEGE MANAGEMENT SYSTEM
+                    </div>
+                    
+                    <h1 class="hero-main-title">
+                        Welcome to Our College
+                    </h1>
+                    
+                    <div class="hero-tagline">
+                        Technology. Innovation. Excellence.
+                    </div>
+                    
+                    <p class="hero-description">
+                        A unified digital platform designed to simplify academic management, connect students and faculty, and create a smarter campus experience.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex align-items-center gap-3 flex-wrap">
+                        <a href="#departments" class="btn-explore-college">
+                            <i class="bi bi-mortarboard-fill"></i>
+                            <span>Explore Our College</span>
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                        <a href="{% url 'accounts:login' %}" class="btn-access-portal">
+                            <i class="bi bi-display"></i>
+                            <span>Access Portal</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Building Image Column: Administrative Block -->
+                <div class="col-md-6">
+                    <div class="hero-building-container">
+                        <img src="{% static 'images/admin_building.jpg' %}" alt="Administrative Block - Bengal College of Engineering &amp; Technology" class="hero-building-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =============================================================
+         3. FOUR PORTAL QUICK-ACCESS CARDS
+         ============================================================= -->
+    <section class="portal-cards-wrapper">
+        <div class="container-xl">
+            <div class="row g-2 g-sm-3">
+                <!-- 1. Student Portal Card -->
+                <div class="col-6 col-md-3">
+                    <a href="{% url 'accounts:login' %}?role=STUDENT" class="portal-card">
+                        <div class="portal-card-icon-box">
+                            <i class="bi bi-mortarboard-fill"></i>
+                        </div>
+                        <div>
+                            <div class="portal-card-title">Student Portal</div>
+                            <p class="portal-card-desc">Access attendance, results, assignments and more</p>
+                        </div>
+                        <div class="portal-card-arrow">
+                            <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 2. Teacher Portal Card -->
+                <div class="col-6 col-md-3">
+                    <a href="{% url 'accounts:login' %}?role=TEACHER" class="portal-card">
+                        <div class="portal-card-icon-box">
+                            <i class="bi bi-easel2-fill"></i>
+                        </div>
+                        <div>
+                            <div class="portal-card-title">Teacher Portal</div>
+                            <p class="portal-card-desc">Manage classes, marks and student records</p>
+                        </div>
+                        <div class="portal-card-arrow">
+                            <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 3. Admin Portal Card -->
+                <div class="col-6 col-md-3">
+                    <a href="{% url 'accounts:login' %}?role=ADMIN" class="portal-card">
+                        <div class="portal-card-icon-box">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <div>
+                            <div class="portal-card-title">Admin Portal</div>
+                            <p class="portal-card-desc">Manage users, departments and overall system</p>
+                        </div>
+                        <div class="portal-card-arrow">
+                            <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 4. Academic Calendar Card -->
+                <div class="col-6 col-md-3">
+                    <a href="#" class="portal-card" data-bs-toggle="modal" data-bs-target="#calendarModal">
+                        <div class="portal-card-icon-box">
+                            <i class="bi bi-calendar-check-fill"></i>
+                        </div>
+                        <div>
+                            <div class="portal-card-title">Academic Calendar</div>
+                            <p class="portal-card-desc">View important academic dates and schedule</p>
+                        </div>
+                        <div class="portal-card-arrow">
+                            <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =============================================================
+         4. MIDDLE SECTION: LATEST NOTICES & OUR DEPARTMENTS
+         ============================================================= -->
+    <section class="main-content-section" id="notices">
+        <div class="container-xl">
+            <div class="row g-4">
+                <!-- Left Column: Latest Notices -->
+                <div class="col-md-5">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div class="section-header-title">
+                            <i class="bi bi-megaphone-fill text-primary me-2"></i>
+                            <span>Latest Notices</span>
+                        </div>
+                        <a href="#" class="section-view-all-link" data-bs-toggle="modal" data-bs-target="#allNoticesModal">
+                            <span>View All</span>
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <!-- Notices List Card -->
+                    <div class="notices-container-card">
+                        {% if notices %}
+                            {% for notice in notices %}
+                                <a href="#" class="notice-list-item" data-bs-toggle="modal" data-bs-target="#dbNoticeModal{{ notice.id }}">
+                                    <div class="notice-icon-box">
+                                        <i class="bi bi-file-earmark-text"></i>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="notice-title">
+                                            {% if forloop.first %}<span class="notice-badge-new">New</span>{% endif %}{{ notice.title }}
+                                        </div>
+                                        <div class="notice-meta">
+                                            Published on: {{ notice.published_date|date:"d M Y" }} &nbsp;|&nbsp; {{ notice.category }}
+                                        </div>
+                                    </div>
+                                    <div class="notice-chevron">
+                                        <i class="bi bi-arrow-right"></i>
+                                    </div>
+                                </a>
+                            {% endfor %}
+                        {% else %}
+                            <!-- Notice 1 -->
+                            <a href="#" class="notice-list-item" data-bs-toggle="modal" data-bs-target="#noticeModal1">
+                                <div class="notice-icon-box">
+                                    <i class="bi bi-file-earmark-text"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="notice-title">
+                                        <span class="notice-badge-new">New</span>End Semester Examination Schedule
+                                    </div>
+                                    <div class="notice-meta">
+                                        Published on: 10 Nov 2026 &nbsp;|&nbsp; Examination
+                                    </div>
+                                </div>
+                                <div class="notice-chevron">
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+                            </a>
+
+                            <!-- Notice 2 -->
+                            <a href="#" class="notice-list-item" data-bs-toggle="modal" data-bs-target="#noticeModal2">
+                                <div class="notice-icon-box">
+                                    <i class="bi bi-file-earmark-text"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="notice-title">
+                                        Workshop on AI &amp; Machine Learning
+                                    </div>
+                                    <div class="notice-meta">
+                                        Published on: 06 Nov 2026 &nbsp;|&nbsp; Event
+                                    </div>
+                                </div>
+                                <div class="notice-chevron">
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+                            </a>
+
+                            <!-- Notice 3 -->
+                            <a href="#" class="notice-list-item" data-bs-toggle="modal" data-bs-target="#noticeModal3">
+                                <div class="notice-icon-box">
+                                    <i class="bi bi-file-earmark-text"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="notice-title">
+                                        Holiday Notice – Foundation Day
+                                    </div>
+                                    <div class="notice-meta">
+                                        Published on: 01 Nov 2026 &nbsp;|&nbsp; General
+                                    </div>
+                                </div>
+                                <div class="notice-chevron">
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Right Column: Our Departments -->
+                <div class="col-md-7" id="departments">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="section-header-title">
+                            <i class="bi bi-stack text-primary me-2"></i>
+                            <span>Our Departments</span>
+                        </div>
+                    </div>
+
+                    <!-- 7 Department Cards in a Row -->
+                    <div class="dept-grid">
+                        <!-- 1. CSE -->
+                        <a href="#" class="dept-card" data-bs-toggle="modal" data-bs-target="#deptModalCSE">
+                            <div class="dept-icon">
+                                <i class="bi bi-laptop"></i>
+                            </div>
+                            <div class="dept-title">Computer Science &amp; Engg.</div>
+                        </a>
+
+                        <!-- 2. IT -->
+                        <a href="#" class="dept-card" data-bs-toggle="modal" data-bs-target="#deptModalIT">
+                            <div class="dept-icon">
+                                <i class="bi bi-code-slash"></i>
+                            </div>
+                            <div class="dept-title">Information Technology</div>
+                        </a>
+
+                        <!-- 3. ECE -->
+                        <a href="#" class="dept-card" data-bs-toggle="modal" data-bs-target="#deptModalECE">
+                            <div class="dept-icon">
+                                <i class="bi bi-cpu"></i>
+                            </div>
+                            <div class="dept-title">Electronics &amp; Communication</div>
+                        </a>
+
+                        <!-- 4. Mechanical -->
+                        <a href="#" class="dept-card" data-bs-toggle="modal" data-bs-target="#deptModalME">
+                            <div class="dept-icon">
+                                <i class="bi bi-gear-fill"></i>
+                            </div>
+                            <div class="dept-title">Mechanical Engineering</div>
+                        </a>
+
+                        <!-- 5. Civil -->
+                        <a href="#" class="dept-card" data-bs-toggle="modal" data-bs-target="#deptModalCE">
+                            <div class="dept-icon">
+                                <i class="bi bi-bank"></i>
+                            </div>
+                            <div class="dept-title">Civil Engineering</div>
+                        </a>
+
+                        <!-- 6. AI & ML -->
+                        <a href="#" class="dept-card" data-bs-toggle="modal" data-bs-target="#deptModalAIML">
+                            <div class="dept-icon">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.04z"/>
+                                    <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.04z"/>
+                                </svg>
+                            </div>
+                            <div class="dept-title">AI &amp; ML</div>
+                        </a>
+
+                        <!-- 7. Data Structures -->
+                        <a href="#" class="dept-card" data-bs-toggle="modal" data-bs-target="#deptModalDS">
+                            <div class="dept-icon">
+                                <i class="bi bi-database"></i>
+                            </div>
+                            <div class="dept-title">Data Structures</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =============================================================
+         5. FOOTER
+         ============================================================= -->
+    <footer class="site-footer" id="contact">
+        <div class="container-xl">
+            <div class="row g-4 pb-4">
+                <!-- Column 1: Brand & Logo -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <img src="{% static 'images/bcet_logo_clean.png' %}" alt="BCET Logo" style="height: 42px;">
+                        <div>
+                            <div class="footer-brand-title">Bengal College of<br>Engineering &amp; Technology</div>
+                            <div class="footer-brand-subtitle">College Management System</div>
+                        </div>
+                    </div>
+                    <p class="small text-muted mb-0" style="line-height: 1.55;">
+                        Empowering academic excellence, continuous learning, and digitized student-faculty administration.
+                    </p>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="col-lg-2 col-md-6 col-6">
+                    <div class="footer-column-heading">Quick Links</div>
+                    <ul class="footer-links-list">
+                        <li><a href="{% url 'accounts:home' %}"><i class="bi bi-chevron-right text-primary small"></i> Home</a></li>
+                        <li><a href="#aboutModal" data-bs-toggle="modal"><i class="bi bi-chevron-right text-primary small"></i> About Us</a></li>
+                        <li><a href="#notices"><i class="bi bi-chevron-right text-primary small"></i> Notices</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Contact Us -->
+                <div class="col-lg-3 col-md-6" id="contact">
+                    <div class="footer-column-heading">Contact Us</div>
+                    <div class="footer-contact-item">
+                        <i class="bi bi-geo-alt-fill"></i>
+                        <span>Administrative Block, College Campus</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="bi bi-telephone-fill"></i>
+                        <div>
+                            <span class="d-block small text-muted">Helpline Numbers:</span>
+                            <a href="tel:9547187777" class="text-decoration-none text-dark fw-semibold">9547187777</a>, 
+                            <a href="tel:9679848800" class="text-decoration-none text-dark fw-semibold">9679848800</a>, 
+                            <a href="tel:7477794700" class="text-decoration-none text-dark fw-semibold">7477794700</a>
+                        </div>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="bi bi-whatsapp text-success"></i>
+                        <div>
+                            <span class="d-block small text-muted">Reception Landline:</span>
+                            <a href="tel:03432533189" class="text-decoration-none text-dark fw-semibold">0343-2533189</a>
+                        </div>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="bi bi-envelope-fill"></i>
+                        <div>
+                            <span class="d-block small text-muted">Official Email:</span>
+                            <a href="mailto:skc@college.edu.in" class="text-decoration-none text-primary fw-bold">skc@college.edu.in</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 4: Help & Support -->
+                <div class="col-lg-2 col-md-6 col-6">
+                    <div class="footer-column-heading">Help &amp; Support</div>
+                    <div class="footer-contact-item mb-2">
+                        <i class="bi bi-headset"></i>
+                        <span>Student Support</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="bi bi-people-fill"></i>
+                        <span>Faculty Support</span>
+                    </div>
+                </div>
+
+                <!-- Column 5: Follow Us -->
+                <div class="col-lg-2 col-md-6">
+                    <div class="footer-column-heading">Follow Us</div>
+                    <div class="d-flex align-items-center gap-2">
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-link-btn" title="LinkedIn">
+                            <i class="bi bi-linkedin"></i>
+                        </a>
+                        <a href="https://github.com" target="_blank" rel="noopener" class="social-link-btn" title="GitHub">
+                            <i class="bi bi-github"></i>
+                        </a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener" class="social-link-btn" title="YouTube">
+                            <i class="bi bi-youtube"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link-btn" title="Instagram">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright Bar -->
+            <div class="footer-bottom-bar d-flex align-items-center justify-content-between flex-wrap gap-2">
+                <div>
+                    &copy; 2026 Bengal College of Engineering &amp; Technology. All Rights Reserved.
+                </div>
+                <div>
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy Policy</a>
+                    <span class="text-muted ms-2 me-1">|</span>
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- =============================================================
+         INTERACTIVE MODALS
+         ============================================================= -->
+    <!-- Academic Calendar Modal -->
+    <div class="modal fade" id="calendarModal" tabindex="-1" aria-labelledby="calendarModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="modal-header bg-light border-bottom py-3">
+                    <h6 class="modal-title fw-bold text-dark d-flex align-items-center gap-2" id="calendarModalLabel">
+                        <i class="bi bi-calendar-event text-primary fs-5"></i>
+                        Academic Year 2026-2027 Calendar &amp; Schedule
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light small text-secondary">
+                                <tr>
+                                    <th>Event / Milestone</th>
+                                    <th>Target Audience</th>
+                                    <th>Commencement Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="small">
+                                <tr>
+                                    <td><strong>Semester Commencement</strong></td>
+                                    <td>All B.Tech Batches</td>
+                                    <td>July 15, 2026</td>
+                                    <td><span class="badge bg-success-subtle text-success">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Mid-Semester Internal Assessments</strong></td>
+                                    <td>All Semesters</td>
+                                    <td>September 22, 2026</td>
+                                    <td><span class="badge bg-success-subtle text-success">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Continuous Internal Evaluation Marks Lock</strong></td>
+                                    <td>Faculty &amp; Exam Cell</td>
+                                    <td>November 15, 2026</td>
+                                    <td><span class="badge bg-warning-subtle text-warning">Upcoming</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>End-Semester Practical &amp; Lab Viva</strong></td>
+                                    <td>All Department Labs</td>
+                                    <td>November 25, 2026</td>
+                                    <td><span class="badge bg-primary-subtle text-primary">Scheduled</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>End-Semester Theory Examinations</strong></td>
+                                    <td>University Examination Cell</td>
+                                    <td>December 05, 2026</td>
+                                    <td><span class="badge bg-danger-subtle text-danger">Mandatory</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer py-2 bg-light border-top">
+                    <button type="button" class="btn btn-sm btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dynamic Database Notice Modals -->
+    {% for notice in all_notices %}
+    <div class="modal fade" id="dbNoticeModal{{ notice.id }}" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-light border-bottom py-3">
+                    <h6 class="modal-title fw-bold text-dark"><i class="bi bi-bell-fill text-primary me-2"></i>{{ notice.title }}</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 small">
+                    <div class="text-muted mb-2"><i class="bi bi-calendar3 me-1"></i>Published: {{ notice.published_date|date:"d M Y" }} &bull; Category: {{ notice.category }}</div>
+                    <p class="mb-0" style="white-space: pre-line;">{{ notice.description }}</p>
+                </div>
+                <div class="modal-footer py-2 bg-light"><button type="button" class="btn btn-sm btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button></div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    <!-- All Notices Modal -->
+    <div class="modal fade" id="allNoticesModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-light border-bottom py-3">
+                    <h6 class="modal-title fw-bold text-dark"><i class="bi bi-megaphone-fill text-primary me-2"></i>All Active Campus Notices</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 small">
+                    {% if all_notices %}
+                        <div class="list-group list-group-flush">
+                            {% for n in all_notices %}
+                                <div class="list-group-item px-0 py-3">
+                                    <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                        <h6 class="fw-bold text-dark mb-0">{{ n.title }}</h6>
+                                        <span class="badge bg-primary-subtle text-primary">{{ n.category }}</span>
+                                    </div>
+                                    <div class="text-muted mb-2" style="font-size: 0.78rem;">
+                                        <i class="bi bi-calendar3 me-1"></i>Published: {{ n.published_date|date:"d M Y" }}
+                                    </div>
+                                    <p class="text-secondary mb-0">{{ n.description }}</p>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-muted text-center my-4">No active notices published at this time.</p>
+                    {% endif %}
+                </div>
+                <div class="modal-footer py-2 bg-light">
+                    <a href="{% url 'notices:notice_list' %}" class="btn btn-sm btn-primary rounded-pill px-3">Open Full Notice Board</a>
+                    <button type="button" class="btn btn-sm btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Department Information Modals -->
+    <div class="modal fade" id="deptModalCSE" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-light border-bottom py-3">
+                    <h6 class="modal-title fw-bold text-dark"><i class="bi bi-laptop text-primary me-2"></i>{{ dept_map.CSE.name|default:"Computer Science & Engineering (CSE)" }}</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 small">
+                    <p class="text-secondary">{{ dept_map.CSE.description|default:"B.Tech Computer Science & Engineering focuses on algorithms, operating systems, database systems, software engineering, and modern computing architectures." }}</p>
+                    <div class="text-muted">Established: <strong>{{ dept_map.CSE.established_year|default:"2000" }}</strong> &bull; Affiliated to MAKAUT</div>
+                </div>
+                <div class="modal-footer py-2 bg-light">
+                    <a href="{% url 'accounts:login' %}" class="btn btn-sm btn-primary rounded-pill px-3">Access Portal</a>
+                    <button type="button" class="btn btn-sm btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="deptModalIT" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-light border-bottom py-3">
+                    <h6 class="modal-title fw-bold text-dark"><i class="bi bi-code-slash text-primary me-2"></i>{{ dept_map.IT.name|default:"Information Technology (IT)" }}</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 small">
+                    <p class="text-secondary">{{ dept_map.IT.description|default:"B.Tech Information Technology emphasizes enterprise software, cloud computing, cybersecurity, web technologies, and distributed systems." }}</p>
+                    <div class="text-muted">Established: <strong>{{ dept_map.IT.established_year|default:"2000" }}</strong> &bull; Affiliated to MAKAUT</div>
+                </div>
+                <div class="modal-footer py-2 bg-light">
+                    <a href="{% url 'accounts:login' %}" class="btn btn-sm btn-primary rounded-pill px-3">Access Portal</a>
+                    <button type="button" class="btn btn-sm btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="deptModalECE" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-light border-bottom py-3">
+                    <h6 class="modal-title fw-bold text-dark"><i class="bi bi-cpu text-primary me-2"></i>{{ dept_map.ECE.name|default:"Electronics & Communication Engineering (ECE)" }}</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 small">
+                    <p class="text-secondary">{{ dept_map.ECE.description|default:"B.Tech Electronics & Communication Engineering covers VLSI, embedded systems, microcontrollers, wireless communication, and signal processing." }}</p>
+                    <div class="text-muted">Established: <strong>{{ dept_map.ECE.established_year|default:"2000" }}</strong> &bull; Affiliated to MAKAUT</div>
+                </div>
+                <div class="modal-footer py-2 bg-light">
+                    <a href="{% url 'accounts:login' %}" class="btn btn-sm btn-primary rounded-pill px-3">Access Portal</a>
+                    <button type="button" class="btn btn-sm btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="deptModalME" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-light border-bottom py-3">
+                    <h6 class="modal-title fw-bold text-dark"><i class="bi bi-gear-fill text-primary me-2"></i>{{ dept_map.ME.name|default:"Mechanical Engineering (ME)" }}</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 small">
+                    <p class="text-secondary">{{ dept_map.ME.description|default:"B.Tech Mechanical Engineering covers thermodynamics, CAD/CAM manufacturing, robotics, fluid mechanics, and industrial design." }}</p>
+                    <div class="text-muted">Established: <strong>{{ dept_map.ME.established_year|default:"2000" }}</strong> &bull; Affiliated to MAKAUT</div>
+                </div>
+                <div class="modal-footer py-2 bg-light">
+                    <a href="{% url 'accounts:login' %}" class="btn btn-sm btn-primary rounded-pill px-3">Access Portal</a>
+                    <button type="button" class="btn btn-sm btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="deptModalCE" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-light border-bottom py-3">
+                    <h6 class="modal-title fw-bold text-dark"><i class="bi bi-bank text-primary me-2"></i>{{ dept_map.CE.name|default:"Civil Engineering (CE)" }}</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 small">
+                    <p class="text-secondary">{{ dept_map.CE.description|default:"B.Tech Civil Engineering covers structural engineering, geotechnical design, surveying, transportation, and sustainable infrastructure." }}</p>
+                    <div class="text-muted">Established: <strong>{{ dept_map.CE.established_year|default:"2000" }}</strong> &bull; Affiliated to MAKAUT</div>
+                </div>
+                <div class="modal-footer py-2 bg-light">
+                    <a href="{% url 'accounts:login' %}" class="btn btn-sm btn-primary rounded-pill px-3">Access Portal</a>
+                    <button type="button" class="btn btn-sm btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="deptModalAIML" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-light border-bottom py-3">
+                    <h6 class="modal-title fw-bold text-dark"><i class="bi bi-cpu-fill text-primary me-2"></i>{{ dept_map.AIML.name|default:"CSE (Artificial Intelligence & Machine Learning)" }}</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 small">
+                    <p class="text-secondary">{{ dept_map.AIML.description|default:"Specialized B.Tech program in Artificial Intelligence, Deep Learning, Natural Language Processing, and Autonomous Systems." }}</p>
+                    <div class="text-muted">Established: <strong>{{ dept_map.AIML.established_year|default:"2021" }}</strong> &bull; Affiliated to MAKAUT</div>
+                </div>
+                <div class="modal-footer py-2 bg-light">
+                    <a href="{% url 'accounts:login' %}" class="btn btn-sm btn-primary rounded-pill px-3">Access Portal</a>
+                    <button type="button" class="btn btn-sm btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="deptModalDS" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-light border-bottom py-3">
+                    <h6 class="modal-title fw-bold text-dark"><i class="bi bi-database text-primary me-2"></i>{{ dept_map.DS.name|default:"CSE (Data Science)" }}</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 small">
+                    <p class="text-secondary">{{ dept_map.DS.description|default:"Specialized B.Tech program in Data Engineering, Big Data Analytics, Statistical Modeling, and Machine Learning Pipelines." }}</p>
+                    <div class="text-muted">Established: <strong>{{ dept_map.DS.established_year|default:"2021" }}</strong> &bull; Affiliated to MAKAUT</div>
+                </div>
+                <div class="modal-footer py-2 bg-light">
+                    <a href="{% url 'accounts:login' %}" class="btn btn-sm btn-primary rounded-pill px-3">Access Portal</a>
+                    <button type="button" class="btn btn-sm btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Policy & Terms Modals -->
+    <div class="modal fade" id="privacyModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-light border-bottom py-3">
+                    <h6 class="modal-title fw-bold text-dark"><i class="bi bi-shield-check text-primary me-2"></i>Privacy Policy</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 small">
+                    <p class="text-secondary mb-0">Student, faculty, and academic records stored in the Bengal College of Engineering &amp; Technology CMS are strictly confidential and accessible only via Role-Based Access Control (RBAC) authentication.</p>
+                </div>
+                <div class="modal-footer py-2 bg-light"><button type="button" class="btn btn-sm btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="termsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-light border-bottom py-3">
+                    <h6 class="modal-title fw-bold text-dark"><i class="bi bi-file-earmark-check text-primary me-2"></i>Terms of Use</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 small">
+                    <p class="text-secondary mb-0">Use of this institutional portal is restricted to authorized students, faculty members, and administrative personnel of Bengal College of Engineering &amp; Technology.</p>
+                </div>
+                <div class="modal-footer py-2 bg-light"><button type="button" class="btn btn-sm btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notice Detail Modals -->
+    <div class="modal fade" id="noticeModal1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-light border-bottom py-3">
+                    <h6 class="modal-title fw-bold text-dark"><i class="bi bi-bell-fill text-primary me-2"></i>End Semester Examination Schedule</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 small">
+                    <div class="text-muted mb-2"><i class="bi bi-calendar3 me-1"></i>Published: 10 Nov 2026 &bull; Category: Examination</div>
+                    <p>The final timetable and seat allotment for the upcoming B.Tech End-Semester Examinations have been published by the University Examination Controller. Students are requested to verify their admit cards and report 30 minutes before commencement.</p>
+                </div>
+                <div class="modal-footer py-2 bg-light"><button type="button" class="btn btn-sm btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="noticeModal2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-light border-bottom py-3">
+                    <h6 class="modal-title fw-bold text-dark"><i class="bi bi-bell-fill text-primary me-2"></i>Workshop on AI &amp; Machine Learning</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 small">
+                    <div class="text-muted mb-2"><i class="bi bi-calendar3 me-1"></i>Published: 06 Nov 2026 &bull; Category: Event</div>
+                    <p>Bengal College of Engineering &amp; Technology is hosting a 2-day hands-on workshop on Deep Learning and Generative AI in collaboration with industry partners in the Main Seminar Hall.</p>
+                </div>
+                <div class="modal-footer py-2 bg-light"><button type="button" class="btn btn-sm btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="noticeModal3" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-light border-bottom py-3">
+                    <h6 class="modal-title fw-bold text-dark"><i class="bi bi-bell-fill text-primary me-2"></i>Holiday Notice – Foundation Day</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 small">
+                    <div class="text-muted mb-2"><i class="bi bi-calendar3 me-1"></i>Published: 01 Nov 2026 &bull; Category: General</div>
+                    <p>All academic lectures and laboratory sessions will remain suspended on the occasion of the Annual College Foundation Day celebrations. Normal classes resume on the following working day.</p>
+                </div>
+                <div class="modal-footer py-2 bg-light"><button type="button" class="btn btn-sm btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Us Modal -->
+    <div class="modal fade" id="aboutModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-light border-bottom py-3">
+                    <h6 class="modal-title fw-bold text-dark"><i class="bi bi-info-circle-fill text-primary me-2"></i>About Bengal College of Engineering &amp; Technology</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 small">
+                    <h6 class="fw-bold text-primary">Bengal College of Engineering &amp; Technology</h6>
+                    <p>Approved by AICTE, New Delhi and affiliated to MAKAUT, BCET is committed to delivering excellence in technical education, research, and innovation across engineering disciplines.</p>
+                    <h6 class="fw-bold text-primary mt-3">About the ERP Platform</h6>
+                    <p>The College Management System (CMS) is an Enterprise Resource Planning web application designed to streamline academic workflows: real-time attendance tracking, automated percentage metrics, semester examination results, timetable grids, and role-based access for Students, Faculty, and Administrators.</p>
+                </div>
+                <div class="modal-footer py-2 bg-light"><button type="button" class="btn btn-sm btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Us Interactive Modal -->
+    <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="modal-header bg-light border-bottom py-3">
+                    <h6 class="modal-title fw-bold text-dark d-flex align-items-center gap-2" id="contactModalLabel">
+                        <i class="bi bi-telephone-inbound-fill text-primary fs-5"></i>
+                        Contact Us &bull; Bengal College of Engineering &amp; Technology
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-3 mb-3">
+                        <!-- Card 1: Helplines -->
+                        <div class="col-md-6">
+                            <div class="p-3.5 rounded-3 border bg-light h-100">
+                                <div class="d-flex align-items-center gap-2 mb-2.5">
+                                    <span class="p-2 rounded-3 bg-primary-subtle text-primary"><i class="bi bi-telephone-fill fs-5"></i></span>
+                                    <div>
+                                        <div class="fw-bold text-dark">Admissions &amp; Helplines</div>
+                                        <small class="text-muted">Available Monday to Saturday (9 AM - 6 PM)</small>
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-column gap-2 small ps-1 pt-1">
+                                    <a href="tel:9547187777" class="text-decoration-none text-dark fw-semibold d-inline-flex align-items-center gap-2">
+                                        <i class="bi bi-telephone text-primary"></i>
+                                        <span>+91 9547187777</span>
+                                    </a>
+                                    <a href="tel:9679848800" class="text-decoration-none text-dark fw-semibold d-inline-flex align-items-center gap-2">
+                                        <i class="bi bi-telephone text-primary"></i>
+                                        <span>+91 9679848800</span>
+                                    </a>
+                                    <a href="tel:7477794700" class="text-decoration-none text-dark fw-semibold d-inline-flex align-items-center gap-2">
+                                        <i class="bi bi-telephone text-primary"></i>
+                                        <span>+91 7477794700</span>
+                                    </a>
+                                    <a href="tel:03432533189" class="text-decoration-none text-dark fw-semibold d-inline-flex align-items-center gap-2">
+                                        <i class="bi bi-whatsapp text-success"></i>
+                                        <span>0343-2533189 (Campus Reception)</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Email & Support -->
+                        <div class="col-md-6">
+                            <div class="p-3.5 rounded-3 border bg-light h-100">
+                                <div class="d-flex align-items-center gap-2 mb-2.5">
+                                    <span class="p-2 rounded-3 bg-primary-subtle text-primary"><i class="bi bi-envelope-at-fill fs-5"></i></span>
+                                    <div>
+                                        <div class="fw-bold text-dark">Official Communication</div>
+                                        <small class="text-muted">Academic &amp; Student Inquiries</small>
+                                    </div>
+                                </div>
+                                <div class="small ps-1 mb-2">
+                                    <a href="mailto:skc@college.edu.in" class="text-decoration-none fw-bold text-primary fs-6 d-inline-flex align-items-center gap-2">
+                                        <i class="bi bi-envelope-check"></i>
+                                        <span>skc@college.edu.in</span>
+                                    </a>
+                                </div>
+                                <p class="small text-muted mb-0">For general admissions inquiries, faculty coordination, examination transcripts, and portal assistance, contact our administrative cell directly.</p>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Campus Location -->
+                        <div class="col-12">
+                            <div class="p-3 rounded-3 border bg-light">
+                                <div class="d-flex align-items-center gap-2 mb-1.5">
+                                    <span class="p-2 rounded-2 bg-primary-subtle text-primary"><i class="bi bi-geo-alt-fill"></i></span>
+                                    <span class="fw-bold text-dark">Campus Administrative Location</span>
+                                </div>
+                                <p class="small text-secondary mb-0 ps-1">
+                                    Administrative Block, Bengal College of Engineering &amp; Technology, Shahid Sukumar Banerjee Sarani, Bidhannagar, Durgapur, West Bengal 713212.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer py-2.5 bg-light border-top">
+                    <button type="button" class="btn btn-sm btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button>
+                    <a href="mailto:skc@college.edu.in" class="btn btn-sm btn-primary rounded-pill px-3">
+                        <i class="bi bi-envelope-fill me-1"></i>Email Admissions Desk
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3.3 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/nav_buttons.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile - College Management System{% endblock %}
+{% block page_title %}User Profile{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <!-- Profile Card Summary -->
+    <div class="col-lg-4">
+        <div class="card text-center p-4">
+            <div class="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-circle mx-auto mb-3" style="width: 80px; height: 80px; font-size: 2.2rem; font-weight: 700;">
+                {{ request.user.username|make_list|first|upper }}
+            </div>
+            <h5 class="fw-bold mb-1">{{ request.user.get_full_name|default:request.user.username }}</h5>
+            <div class="text-muted small mb-2">{{ user_role_display }}</div>
+            <span class="badge bg-primary-subtle text-primary mb-3">Username: {{ request.user.username }}</span>
+
+            <hr>
+
+            {% if student_profile %}
+                <div class="text-start small">
+                    <div class="mb-2"><strong>Roll Number:</strong> {{ student_profile.roll_number }}</div>
+                    <div class="mb-2"><strong>Department:</strong> {{ student_profile.department.name }}</div>
+                    <div class="mb-2"><strong>Program:</strong> {{ student_profile.course.name }}</div>
+                    <div class="mb-2"><strong>Current Semester:</strong> Semester {{ student_profile.semester }}</div>
+                    <div class="mb-2"><strong>Admission Year:</strong> {{ student_profile.admission_year }}</div>
+                    <div class="mb-2"><strong>Guardian:</strong> {{ student_profile.guardian_name|default:"Not specified" }}</div>
+                </div>
+            {% elif teacher_profile %}
+                <div class="text-start small">
+                    <div class="mb-2"><strong>Employee ID:</strong> {{ teacher_profile.teacher_id }}</div>
+                    <div class="mb-2"><strong>Designation:</strong> {{ teacher_profile.designation }}</div>
+                    <div class="mb-2"><strong>Department:</strong> {{ teacher_profile.department.name }}</div>
+                    <div class="mb-2"><strong>Qualification:</strong> {{ teacher_profile.qualification|default:"Postgraduate" }}</div>
+                    <div class="mb-2"><strong>Office Room:</strong> {{ teacher_profile.office_room|default:"Staff Room" }}</div>
+                </div>
+            {% else %}
+                <div class="text-start small text-muted">
+                    System Administrator with full institutional management access.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Edit Profile Form -->
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0 fw-bold"><i class="bi bi-person-lines-fill text-primary me-2"></i>Edit Contact Information</h6>
+            </div>
+            <div class="card-body p-4">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">First Name</label>
+                            {{ form.first_name }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Last Name</label>
+                            {{ form.last_name }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email Address</label>
+                            {{ form.email }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Contact Phone</label>
+                            {{ form.phone }}
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex justify-content-between align-items-center">
+                        <a href="{% url 'accounts:change_password' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-shield-lock me-1"></i>Change Password
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save me-1"></i>Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

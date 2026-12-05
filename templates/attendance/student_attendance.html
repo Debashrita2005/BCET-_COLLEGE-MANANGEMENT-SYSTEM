@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}My Attendance - Student Portal{% endblock %}
+{% block page_title %}My Attendance Record{% endblock %}
+
+{% block content %}
+<!-- Overall Attendance Card -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon {% if overall_pct >= 75 %}stat-icon-green{% else %}stat-icon-red{% endif %}">
+                <i class="bi bi-pie-chart-fill"></i>
+            </div>
+            <div class="stat-info">
+                <div class="stat-value">{{ overall_pct }}%</div>
+                <div class="stat-label">
+                    Overall Attendance
+                    {% if overall_pct >= 75 %}
+                        <span class="badge bg-success-subtle text-success ms-1">Eligible for Exams</span>
+                    {% else %}
+                        <span class="badge bg-danger-subtle text-danger ms-1">&lt;75% Attendance Warning</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon stat-icon-blue">
+                <i class="bi bi-calendar-check-fill"></i>
+            </div>
+            <div class="stat-info">
+                <div class="stat-value">{{ present_records }}</div>
+                <div class="stat-label">Total Classes Attended</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon stat-icon-amber">
+                <i class="bi bi-calendar3"></i>
+            </div>
+            <div class="stat-info">
+                <div class="stat-value">{{ total_records }}</div>
+                <div class="stat-label">Total Classes Conducted</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Subject-Wise Attendance Breakdown -->
+<div class="card mb-4">
+    <div class="card-header bg-white">
+        <h6 class="mb-0 fw-bold"><i class="bi bi-bar-chart-line-fill text-primary me-2"></i>Subject-Wise Attendance Breakdown</h6>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-custom table-hover">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Subject Name</th>
+                        <th>Held</th>
+                        <th>Attended</th>
+                        <th>Absent</th>
+                        <th>Attendance Rate</th>
+                        <th>Progress</th>
+                        <th>Examination Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in subject_stats %}
+                        <tr>
+                            <td><span class="badge bg-light text-dark border fw-bold">{{ item.subject.code }}</span></td>
+                            <td class="fw-semibold">{{ item.subject.name }}</td>
+                            <td>{{ item.total }}</td>
+                            <td class="text-success fw-bold">{{ item.present }}</td>
+                            <td class="text-danger fw-bold">{{ item.absent }}</td>
+                            <td><strong>{{ item.percentage }}%</strong></td>
+                            <td style="width: 180px;">
+                                <div class="progress" style="height: 8px;">
+                                    <div class="progress-bar {% if item.percentage >= 75 %}bg-success{% elif item.percentage >= 60 %}bg-warning{% else %}bg-danger{% endif %}" 
+                                         style="width: {{ item.percentage }}%;"></div>
+                                </div>
+                            </td>
+                            <td>
+                                {% if item.is_eligible %}
+                                    <span class="badge bg-success-subtle text-success"><i class="bi bi-check-circle me-1"></i>Eligible</span>
+                                {% else %}
+                                    <span class="badge bg-danger-subtle text-danger"><i class="bi bi-exclamation-triangle me-1"></i>Shortage</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="8" class="text-center py-4 text-muted">
+                                No subject records available for your current semester.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Detailed Lecture Log -->
+<div class="card">
+    <div class="card-header bg-white">
+        <h6 class="mb-0 fw-bold"><i class="bi bi-clock-history text-secondary me-2"></i>Recent Attendance Log</h6>
+    </div>
+    <div class="card-body p-0">
+        {% if recent_records %}
+            <div class="table-responsive">
+                <table class="table table-custom table-hover">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Subject</th>
+                            <th>Semester</th>
+                            <th>Attendance Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for rec in recent_records %}
+                            <tr>
+                                <td>{{ rec.session.date|date:"d M Y" }}</td>
+                                <td>
+                                    <strong>{{ rec.session.subject.code }}</strong> - {{ rec.session.subject.name }}
+                                </td>
+                                <td>Sem {{ rec.session.semester }}</td>
+                                <td>
+                                    {% if rec.status == 'Present' %}
+                                        <span class="badge bg-success-subtle text-success"><i class="bi bi-check-circle-fill me-1"></i>Present</span>
+                                    {% else %}
+                                        <span class="badge bg-danger-subtle text-danger"><i class="bi bi-x-circle-fill me-1"></i>Absent</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="p-4 text-center text-muted small">No lecture records recorded yet.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

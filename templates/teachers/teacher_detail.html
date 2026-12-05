@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}{{ teacher.name }} - Faculty Profile{% endblock %}
+{% block page_title %}Faculty Profile{% endblock %}
+
+{% block content %}
+<!-- Faculty Header -->
+<div class="card mb-4 border-0 shadow-sm" style="background: linear-gradient(135deg, #1E3A8A 0%, #1E40AF 100%);">
+    <div class="card-body p-4 text-white">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="rounded-circle bg-white text-primary d-flex align-items-center justify-content-center fw-bold fs-2" style="width: 64px; height: 64px;">
+                        {{ teacher.name|make_list|first|upper }}
+                    </div>
+                    <div>
+                        <h4 class="fw-bold mb-1">{{ teacher.name }}</h4>
+                        <div class="text-white-50 small">
+                            ID: <strong>{{ teacher.teacher_id }}</strong> &bull; {{ teacher.designation }} &bull; Department of {{ teacher.department.name }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <a href="{% url 'teachers:teacher_list' %}" class="btn btn-outline-light btn-sm me-2">
+                    <i class="bi bi-arrow-left me-1"></i>Directory
+                </a>
+                <a href="{% url 'teachers:teacher_edit' teacher.pk %}" class="btn btn-light btn-sm fw-semibold">
+                    <i class="bi bi-pencil me-1"></i>Edit Faculty
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Profile Info Column -->
+    <div class="col-lg-4">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h6 class="mb-0 fw-bold"><i class="bi bi-person-lines-fill text-primary me-2"></i>Contact &amp; Details</h6>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush small">
+                    <li class="list-group-item d-flex justify-content-between px-0">
+                        <span class="text-muted">Email</span>
+                        <span class="fw-medium">{{ teacher.email }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between px-0">
+                        <span class="text-muted">Contact Phone</span>
+                        <span>{{ teacher.phone|default:"-" }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between px-0">
+                        <span class="text-muted">Qualifications</span>
+                        <span class="fw-medium">{{ teacher.qualification|default:"-" }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between px-0">
+                        <span class="text-muted">Joining Date</span>
+                        <span>{{ teacher.joining_date|date:"d M Y" }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between px-0">
+                        <span class="text-muted">Office / Room</span>
+                        <span>{{ teacher.office_room|default:"-" }}</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Assigned Subjects & Weekly Teaching Schedule -->
+    <div class="col-lg-8">
+        <!-- Assigned Subjects -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h6 class="mb-0 fw-bold"><i class="bi bi-book-half text-primary me-2"></i>Assigned Teaching Subjects</h6>
+            </div>
+            <div class="card-body p-0">
+                {% if assigned_subjects %}
+                    <div class="table-responsive">
+                        <table class="table table-custom table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Subject Code</th>
+                                    <th>Subject Name</th>
+                                    <th>Program</th>
+                                    <th>Semester</th>
+                                    <th>Credits</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for s in assigned_subjects %}
+                                    <tr>
+                                        <td><span class="badge bg-light text-dark border">{{ s.code }}</span></td>
+                                        <td class="fw-semibold">{{ s.name }}</td>
+                                        <td>{{ s.course.code }}</td>
+                                        <td>Sem {{ s.semester }}</td>
+                                        <td>{{ s.credits }} Credits</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="p-4 text-center text-muted small">No subjects assigned to this faculty member yet.</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Weekly Class Schedule -->
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0 fw-bold"><i class="bi bi-clock-history text-success me-2"></i>Weekly Lecture Schedule</h6>
+            </div>
+            <div class="card-body p-0">
+                {% if schedule %}
+                    <div class="table-responsive">
+                        <table class="table table-custom table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Day</th>
+                                    <th>Time</th>
+                                    <th>Subject</th>
+                                    <th>Semester</th>
+                                    <th>Room</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for slot in schedule %}
+                                    <tr>
+                                        <td class="fw-semibold">{{ slot.day }}</td>
+                                        <td>{{ slot.start_time|time:"H:i" }} - {{ slot.end_time|time:"H:i" }}</td>
+                                        <td>{{ slot.subject.name }} ({{ slot.subject.code }})</td>
+                                        <td>Sem {{ slot.semester }}</td>
+                                        <td><span class="badge bg-light text-dark border">{{ slot.room_number }}</span></td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="p-4 text-center text-muted small">No weekly timetable slots assigned.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Course Assignments - Student Portal{% endblock %}
+{% block page_title %}My Course Assignments{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-white">
+        <h6 class="mb-0 fw-bold"><i class="bi bi-file-earmark-check-fill text-primary me-2"></i>Active &amp; Past Semester Assignments</h6>
+    </div>
+    <div class="card-body p-0">
+        {% if assignment_items %}
+            <div class="table-responsive">
+                <table class="table table-custom table-hover">
+                    <thead>
+                        <tr>
+                            <th>Assignment Title</th>
+                            <th>Subject</th>
+                            <th>Faculty</th>
+                            <th>Deadline</th>
+                            <th>My Submission Status</th>
+                            <th>Marks / Grade</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in assignment_items %}
+                            <tr>
+                                <td>
+                                    <div class="fw-semibold">{{ item.assignment.title }}</div>
+                                    <small class="text-muted">{{ item.assignment.description|truncatewords:10 }}</small>
+                                </td>
+                                <td>
+                                    <strong>{{ item.assignment.subject.code }}</strong>
+                                    <div class="small text-muted">{{ item.assignment.subject.name }}</div>
+                                </td>
+                                <td>{{ item.assignment.teacher.name }}</td>
+                                <td>
+                                    <span class="{% if item.assignment.is_expired %}text-danger{% else %}text-dark{% endif %} fw-medium">
+                                        {{ item.assignment.deadline|date:"d M Y, h:i A" }}
+                                    </span>
+                                </td>
+                                <td>
+                                    {% if item.is_submitted %}
+                                        {% if item.submission.status == 'Submitted' %}
+                                            <span class="badge bg-success-subtle text-success"><i class="bi bi-check2-circle me-1"></i>Submitted On Time</span>
+                                        {% else %}
+                                            <span class="badge bg-warning-subtle text-warning"><i class="bi bi-clock-history me-1"></i>Late Submission</span>
+                                        {% endif %}
+                                        <div class="small text-muted mt-1">{{ item.submission.submitted_at|date:"d M, H:i" }}</div>
+                                    {% elif item.assignment.is_expired %}
+                                        <span class="badge bg-danger-subtle text-danger"><i class="bi bi-exclamation-triangle me-1"></i>Overdue / Missing</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary-subtle text-secondary"><i class="bi bi-hourglass-split me-1"></i>Pending</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if item.submission and item.submission.marks_awarded is not None %}
+                                        <span class="fw-bold text-success">{{ item.submission.marks_awarded }}</span>
+                                        {% if item.submission.remarks %}
+                                            <div class="small text-muted" title="{{ item.submission.remarks }}"><i class="bi bi-chat-left-dots"></i> Feedback</div>
+                                        {% endif %}
+                                    {% else %}
+                                        <span class="text-muted small">-</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end">
+                                    {% if not item.assignment.is_expired or item.is_submitted %}
+                                        <a href="{% url 'assignments:submit_assignment' item.assignment.pk %}" class="btn btn-sm {% if item.is_submitted %}btn-outline-secondary{% else %}btn-primary{% endif %}">
+                                            <i class="bi bi-cloud-arrow-up me-1"></i>{% if item.is_submitted %}View / Re-submit{% else %}Submit Work{% endif %}
+                                        </a>
+                                    {% else %}
+                                        <button class="btn btn-sm btn-light border text-muted" disabled>
+                                            <i class="bi bi-lock me-1"></i>Closed
+                                        </button>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="p-5 text-center text-muted">
+                <i class="bi bi-journal-check fs-1 d-block mb-2 text-secondary"></i>
+                <h6>No Assignments Assigned</h6>
+                <p class="small">There are currently no active assignments published for your course semester.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

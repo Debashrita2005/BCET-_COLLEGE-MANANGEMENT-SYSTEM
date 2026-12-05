@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}Fee Management - College Management System{% endblock %}
+{% block page_title %}Institutional Fee Records &amp; Accounts{% endblock %}
+
+{% block content %}
+<!-- Top Metrics Row -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-4">
+        <div class="stat-card">
+            <div class="stat-icon stat-icon-blue">
+                <i class="bi bi-wallet2"></i>
+            </div>
+            <div class="stat-info">
+                <div class="stat-value">₹{{ total_expected|floatformat:0 }}</div>
+                <div class="stat-label">Total Invoiced Fees</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-4">
+        <div class="stat-card">
+            <div class="stat-icon stat-icon-green">
+                <i class="bi bi-cash-coin"></i>
+            </div>
+            <div class="stat-info">
+                <div class="stat-value text-success">₹{{ total_collected|floatformat:0 }}</div>
+                <div class="stat-label">Total Revenue Collected</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-4">
+        <div class="stat-card">
+            <div class="stat-icon stat-icon-red">
+                <i class="bi bi-exclamation-octagon"></i>
+            </div>
+            <div class="stat-info">
+                <div class="stat-value text-danger">₹{{ total_dues|floatformat:0 }}</div>
+                <div class="stat-label">Outstanding Dues</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Search & Filter Bar -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-center">
+            <div class="col-md-4">
+                <label class="form-label small text-muted mb-1">Search Student</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" name="search" class="form-control" placeholder="Student name or roll number..." value="{{ search_query }}">
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label small text-muted mb-1">Payment Status</label>
+                <select name="status" class="form-select" onchange="this.form.submit()">
+                    <option value="">All Statuses</option>
+                    <option value="Paid" {% if selected_status == 'Paid' %}selected{% endif %}>Paid</option>
+                    <option value="Partial" {% if selected_status == 'Partial' %}selected{% endif %}>Partial</option>
+                    <option value="Pending" {% if selected_status == 'Pending' %}selected{% endif %}>Pending</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label small text-muted mb-1">Semester</label>
+                <select name="semester" class="form-select" onchange="this.form.submit()">
+                    <option value="">All Semesters</option>
+                    {% for sem in "12345678"|make_list %}
+                        <option value="{{ sem }}" {% if selected_semester == sem %}selected{% endif %}>Semester {{ sem }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-3 text-md-end mt-md-4">
+                <a href="{% url 'fees:fee_add' %}" class="btn btn-primary w-100">
+                    <i class="bi bi-receipt me-1"></i>New Fee Invoice
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Fee Records Table -->
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-custom table-hover">
+                <thead>
+                    <tr>
+                        <th>Roll Number</th>
+                        <th>Student Name</th>
+                        <th>Year</th>
+                        <th>Semester</th>
+                        <th>Total Fee</th>
+                        <th>Paid Amount</th>
+                        <th>Due Amount</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for fee in fees %}
+                        <tr>
+                            <td><span class="badge bg-light text-primary border">{{ fee.student.roll_number }}</span></td>
+                            <td class="fw-semibold">
+                                <a href="{% url 'students:student_detail' fee.student.pk %}" class="text-decoration-none text-dark">
+                                    {{ fee.student.name }}
+                                </a>
+                            </td>
+                            <td>{{ fee.academic_year }}</td>
+                            <td>Sem {{ fee.semester }}</td>
+                            <td>₹{{ fee.total_fee }}</td>
+                            <td class="text-success fw-bold">₹{{ fee.paid_amount }}</td>
+                            <td class="{% if fee.due_amount > 0 %}text-danger fw-bold{% else %}text-muted{% endif %}">
+                                ₹{{ fee.due_amount }}
+                            </td>
+                            <td><small class="text-muted">{{ fee.due_date|date:"d M Y" }}</small></td>
+                            <td>
+                                <span class="badge bg-{{ fee.status_badge_class }}">
+                                    {{ fee.payment_status }}
+                                </span>
+                            </td>
+                            <td class="text-end">
+                                <div class="btn-group btn-group-sm">
+                                    {% if fee.payment_status != 'Paid' %}
+                                        <a href="{% url 'fees:record_payment' fee.pk %}" class="btn btn-outline-success" title="Record Installment">
+                                            <i class="bi bi-cash me-1"></i>Pay
+                                        </a>
+                                    {% endif %}
+                                    <a href="{% url 'fees:fee_receipt' fee.pk %}" class="btn btn-light border" title="Receipt">
+                                        <i class="bi bi-printer text-primary"></i>
+                                    </a>
+                                    <a href="{% url 'fees:fee_edit' fee.pk %}" class="btn btn-light border" title="Edit">
+                                        <i class="bi bi-pencil text-secondary"></i>
+                                    </a>
+                                    <a href="{% url 'fees:fee_delete' fee.pk %}" class="btn btn-light border" title="Delete">
+                                        <i class="bi bi-trash text-danger"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="10" class="text-center py-5 text-muted">
+                                <i class="bi bi-wallet2 fs-2 d-block mb-2 text-secondary"></i>
+                                No fee records found matching your filter criteria.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

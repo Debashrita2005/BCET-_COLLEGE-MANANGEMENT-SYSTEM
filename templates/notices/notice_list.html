@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Notice Board - College Management System{% endblock %}
+{% block page_title %}Official Campus Notices &amp; Circulars{% endblock %}
+
+{% block content %}
+<!-- Search & Filter Bar -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-center">
+            <div class="col-md-5">
+                <label class="form-label small text-muted mb-1">Search Circulars</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" name="search" class="form-control" placeholder="Search notices by keyword..." value="{{ search_query }}">
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label small text-muted mb-1">Notice Category</label>
+                <select name="category" class="form-select" onchange="this.form.submit()">
+                    <option value="">All Categories</option>
+                    {% for val, label in categories %}
+                        <option value="{{ val }}" {% if selected_category == val %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-3 text-md-end mt-md-4">
+                {% if is_admin or is_teacher %}
+                    <a href="{% url 'notices:notice_create' %}" class="btn btn-primary w-100">
+                        <i class="bi bi-megaphone me-1"></i>Publish Notice
+                    </a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Notice Cards Grid -->
+<div class="row g-4">
+    {% for n in notices %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 notice-card cat-{{ n.category }}">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge {% if n.category == 'Academic' %}bg-primary{% elif n.category == 'Examination' %}bg-danger{% elif n.category == 'Event' %}bg-purple text-white{% elif n.category == 'Holiday' %}bg-success{% else %}bg-info text-white{% endif %}">
+                                {{ n.category }}
+                            </span>
+                            <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>{{ n.published_date|date:"d M Y" }}</small>
+                        </div>
+                        <h6 class="fw-bold mb-2">
+                            <a href="{% url 'notices:notice_detail' n.pk %}" class="text-dark text-decoration-none">
+                                {{ n.title }}
+                            </a>
+                        </h6>
+                        <p class="text-muted small mb-3">
+                            {{ n.description|truncatewords:20 }}
+                        </p>
+                    </div>
+
+                    <div class="border-top pt-2 d-flex justify-content-between align-items-center small">
+                        <span class="text-muted"><i class="bi bi-person me-1"></i>{% if n.created_by %}{{ n.created_by.get_full_name|default:n.created_by.username }}{% else %}Administration{% endif %}</span>
+                        <div>
+                            {% if n.attachment %}
+                                <a href="{{ n.attachment.url }}" target="_blank" class="text-primary me-2" title="Attachment available">
+                                    <i class="bi bi-paperclip"></i>
+                                </a>
+                            {% endif %}
+                            <a href="{% url 'notices:notice_detail' n.pk %}" class="btn btn-sm btn-outline-primary py-0 px-2">Read &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body p-5 text-center text-muted">
+                    <i class="bi bi-megaphone-fill fs-1 d-block mb-2 text-secondary"></i>
+                    <h5>No Notices Published</h5>
+                    <p class="small">There are currently no circulars or notices matching your selection.</p>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

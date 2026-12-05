@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Departments - College Management System{% endblock %}
+{% block page_title %}Academic Departments{% endblock %}
+
+{% block content %}
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="row align-items-center justify-content-between g-3">
+            <div class="col-md-5">
+                <form method="get" class="d-flex gap-2">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                        <input type="text" name="search" class="form-control" placeholder="Search departments by name or code..." value="{{ search_query }}">
+                    </div>
+                    {% if search_query %}
+                        <a href="{% url 'academics:department_list' %}" class="btn btn-outline-secondary">Reset</a>
+                    {% endif %}
+                </form>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="{% url 'academics:department_add' %}" class="btn btn-primary">
+                    <i class="bi bi-plus-lg me-1"></i>Add Department
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-custom table-hover">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Department Name</th>
+                        <th>Est. Year</th>
+                        <th>Courses</th>
+                        <th>Faculty</th>
+                        <th>Students</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for dept in departments %}
+                        <tr>
+                            <td><span class="badge bg-primary-subtle text-primary fw-bold">{{ dept.code }}</span></td>
+                            <td>
+                                <div class="fw-semibold">{{ dept.name }}</div>
+                                <small class="text-muted">{{ dept.description|truncatewords:8 }}</small>
+                            </td>
+                            <td>{{ dept.established_year }}</td>
+                            <td><span class="badge bg-light text-dark border">{{ dept.course_count }} Programs</span></td>
+                            <td><span class="badge bg-light text-dark border">{{ dept.teacher_count }} Faculty</span></td>
+                            <td><span class="badge bg-light text-dark border">{{ dept.student_count }} Students</span></td>
+                            <td class="text-end">
+                                <div class="btn-group btn-group-sm">
+                                    <a href="{% url 'academics:department_edit' dept.pk %}" class="btn btn-light border" title="Edit Department">
+                                        <i class="bi bi-pencil text-primary"></i>
+                                    </a>
+                                    <a href="{% url 'academics:department_delete' dept.pk %}" class="btn btn-light border" title="Delete Department">
+                                        <i class="bi bi-trash text-danger"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="7" class="text-center py-4 text-muted">
+                                No departments found matching your criteria.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

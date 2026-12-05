@@ -1,0 +1,1112 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Examination &amp; Management Portal | Bengal College of Engineering &amp; Technology</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{% static 'images/bcet_logo_clean.png' %}">
+
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons 1.11.3 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom Theme & Nav Button Styles -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        :root {
+            /* Deep Glacier Blue Palette for Student Portal and other boxes */
+            --deep-glacier-1: #0A3452; /* Student Portal */
+            --deep-glacier-1-end: #0F4C75;
+            --deep-glacier-2: #0C3E63; /* Admin Portal */
+            --deep-glacier-2-end: #135A88;
+            --deep-glacier-3: #0E4870; /* Teacher Portal */
+            --deep-glacier-3-end: #176596;
+            --deep-glacier-4: #09385B; /* College Portal */
+            --deep-glacier-4-end: #11537F;
+            --deep-glacier-5: #08314E; /* Registration & Password */
+            --deep-glacier-5-end: #104C74;
+
+            --deep-glacier-primary: #0A3452;
+            
+            /* Glacier Blue Canvas Background */
+            --bg-glacier-blue: #D8ECF8;
+            --bg-glacier-gradient: linear-gradient(180deg, #E7F3FA 0%, #D2E9F7 100%);
+
+            /* Cream White Content Boxes */
+            --box-cream-white: #FFFDF8;
+            --box-cream-border: #E8DFD0;
+            --box-cream-shadow: 0 4px 18px rgba(10, 52, 82, 0.09);
+
+            --text-dark: #0F172A;
+            --text-muted: #526075;
+            --border-subtle: #E2E8F0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-glacier-gradient);
+            background-color: var(--bg-glacier-blue);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* -------------------------------------------------------------
+           1. TOP INSTITUTIONAL HEADER BAR (MAKAUT Style)
+           ------------------------------------------------------------- */
+        .portal-top-header {
+            background-color: #FFFFFF;
+            padding: 0.85rem 0;
+            border-bottom: 1px solid #EDF2F7;
+        }
+
+        .portal-brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .portal-brand-logo {
+            height: 54px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .portal-inst-name {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #1E3A8A;
+            line-height: 1.2;
+            letter-spacing: -0.015em;
+        }
+
+        .portal-inst-sub {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: #475569;
+            line-height: 1.25;
+            margin-top: 1px;
+        }
+
+        .portal-inst-address {
+            font-size: 0.68rem;
+            color: #64748B;
+            line-height: 1.25;
+            margin-top: 1px;
+        }
+
+        .portal-system-badge {
+            font-size: 0.95rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            color: #1E293B;
+            text-transform: uppercase;
+        }
+
+        .portal-accent-line {
+            height: 3px;
+            background: linear-gradient(90deg, var(--deep-glacier-1) 0%, var(--deep-glacier-2) 35%, var(--deep-glacier-3) 70%, var(--deep-glacier-5) 100%);
+            width: 100%;
+        }
+
+        /* -------------------------------------------------------------
+           2. BIG COLORFUL PORTAL TILES (MAKAUT Style Grid)
+           ------------------------------------------------------------- */
+        .portal-main-container {
+            max-width: 1400px;
+            width: 100%;
+            margin: 1.75rem auto 2.5rem;
+            padding: 0 clamp(1rem, 2.5vw, 2.5rem);
+            flex: 1 0 auto;
+        }
+
+        .portal-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.1rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .portal-card-btn {
+            border-radius: 16px;
+            padding: 1.15rem 1.25rem;
+            color: #FFFFFF !important;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portal-card-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+            color: #FFFFFF !important;
+        }
+
+        .portal-card-btn:active {
+            transform: translateY(0);
+        }
+
+        /* -------------------------------------------------------------
+           DEEP GLACIER BLUE PORTAL BOXES
+           ------------------------------------------------------------- */
+        .portal-card-student {
+            background: linear-gradient(135deg, var(--deep-glacier-1) 0%, var(--deep-glacier-1-end) 100%);
+            box-shadow: 0 5px 18px rgba(10, 52, 82, 0.28);
+        }
+        .portal-card-student:hover {
+            background: linear-gradient(135deg, #062237 0%, var(--deep-glacier-1) 100%);
+            box-shadow: 0 10px 24px rgba(10, 52, 82, 0.42);
+        }
+
+        .portal-card-admin {
+            background: linear-gradient(135deg, var(--deep-glacier-2) 0%, var(--deep-glacier-2-end) 100%);
+            box-shadow: 0 5px 18px rgba(12, 62, 99, 0.28);
+        }
+        .portal-card-admin:hover {
+            background: linear-gradient(135deg, #072841 0%, var(--deep-glacier-2) 100%);
+            box-shadow: 0 10px 24px rgba(12, 62, 99, 0.42);
+        }
+
+        .portal-card-teacher {
+            background: linear-gradient(135deg, var(--deep-glacier-3) 0%, var(--deep-glacier-3-end) 100%);
+            box-shadow: 0 5px 18px rgba(14, 72, 112, 0.28);
+        }
+        .portal-card-teacher:hover {
+            background: linear-gradient(135deg, #082E49 0%, var(--deep-glacier-3) 100%);
+            box-shadow: 0 10px 24px rgba(14, 72, 112, 0.42);
+        }
+
+        .portal-card-college {
+            background: linear-gradient(135deg, var(--deep-glacier-4) 0%, var(--deep-glacier-4-end) 100%);
+            box-shadow: 0 5px 18px rgba(9, 56, 91, 0.28);
+        }
+        .portal-card-college:hover {
+            background: linear-gradient(135deg, #05243C 0%, var(--deep-glacier-4) 100%);
+            box-shadow: 0 10px 24px rgba(9, 56, 91, 0.42);
+        }
+
+        .portal-card-purple {
+            background: linear-gradient(135deg, var(--deep-glacier-5) 0%, var(--deep-glacier-5-end) 100%);
+            box-shadow: 0 5px 18px rgba(8, 49, 78, 0.28);
+        }
+        .portal-card-purple:hover {
+            background: linear-gradient(135deg, #041F32 0%, var(--deep-glacier-5) 100%);
+            box-shadow: 0 10px 24px rgba(8, 49, 78, 0.42);
+        }
+
+        .portal-tile-left {
+            display: flex;
+            align-items: center;
+            gap: 0.95rem;
+        }
+
+        .portal-tile-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.55rem;
+            flex-shrink: 0;
+            color: #FFFFFF;
+        }
+
+        .portal-tile-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin: 0;
+            color: #FFFFFF;
+        }
+
+        .portal-tile-subtitle {
+            font-size: 0.74rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 3px;
+            line-height: 1.3;
+        }
+
+        .portal-tile-arrow {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.85);
+            transition: transform 0.2s ease;
+        }
+
+        .portal-card-btn:hover .portal-tile-arrow {
+            transform: translateX(4px);
+            color: #FFFFFF;
+        }
+
+        /* -------------------------------------------------------------
+           3. SECTION: IMPORTANT INFORMATION & UPDATES
+           ------------------------------------------------------------- */
+        .info-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 1.75rem 0 1rem;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .info-section-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin: 0;
+        }
+
+        .info-section-subtitle {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Filter Pills */
+        .filter-pills-group {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .filter-pill {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.35rem 0.95rem;
+            border-radius: 50px;
+            border: 1px solid var(--box-cream-border);
+            background: var(--box-cream-white);
+            color: #475569;
+            text-decoration: none;
+            transition: all 0.18s ease;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        .filter-pill:hover {
+            background-color: #F8F1E7;
+            color: var(--text-dark);
+            border-color: #D9CBB7;
+        }
+
+        .filter-pill.active {
+            background-color: var(--deep-glacier-primary);
+            color: #FFFFFF;
+            border-color: var(--deep-glacier-primary);
+            box-shadow: 0 2px 8px rgba(10, 52, 82, 0.35);
+        }
+
+        /* -------------------------------------------------------------
+           CREAM WHITE CONTENT BOXES
+           ------------------------------------------------------------- */
+        .info-box-card {
+            background-color: var(--box-cream-white);
+            border-radius: 14px;
+            border: 1px solid var(--box-cream-border);
+            box-shadow: var(--box-cream-shadow);
+            margin-bottom: 1.1rem;
+            overflow: hidden;
+        }
+
+        .instructions-header {
+            background-color: #FCF7E8;
+            border-bottom: 1px solid #EFE4CA;
+            padding: 0.85rem 1.15rem;
+        }
+
+        .instructions-body {
+            background-color: var(--box-cream-white);
+            padding: 1.15rem 1.25rem;
+            font-size: 0.82rem;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .helpdesk-card-body {
+            background-color: var(--box-cream-white);
+            padding: 1.25rem 1.25rem;
+        }
+
+        .helpdesk-subheading {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--deep-glacier-primary);
+            text-decoration: underline;
+            margin-bottom: 0.65rem;
+        }
+
+        .helpdesk-info-row {
+            font-size: 0.82rem;
+            color: #334155;
+            margin-bottom: 0.35rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .news-card-body {
+            background-color: var(--box-cream-white);
+            padding: 1.15rem 1.25rem;
+            min-height: 240px;
+        }
+
+        .news-item {
+            padding: 0.75rem 0.65rem;
+            border-bottom: 1px solid #F0E8DC;
+            transition: background 0.18s ease;
+        }
+
+        .news-item:last-child {
+            border-bottom: none;
+        }
+
+        .news-item:hover {
+            background-color: #F8F2E8;
+        }
+
+        .news-badge-new {
+            background-color: var(--deep-glacier-primary);
+            color: #FFFFFF;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 0.15rem 0.45rem;
+            border-radius: 4px;
+            margin-right: 0.45rem;
+        }
+
+        /* -------------------------------------------------------------
+           4. MODAL LOGIN DIALOG (Role-Aware Sign In)
+           ------------------------------------------------------------- */
+        .modal-content {
+            background-color: var(--box-cream-white);
+            border: 1px solid var(--box-cream-border);
+            box-shadow: 0 10px 30px rgba(10, 52, 82, 0.22);
+        }
+
+        .modal-portal-header {
+            border-radius: 16px 16px 0 0;
+            padding: 1.25rem 1.5rem;
+            color: #FFFFFF;
+            border-bottom: none;
+        }
+
+        .modal-portal-student { background: linear-gradient(135deg, var(--deep-glacier-1) 0%, var(--deep-glacier-1-end) 100%); }
+        .modal-portal-admin { background: linear-gradient(135deg, var(--deep-glacier-2) 0%, var(--deep-glacier-2-end) 100%); }
+        .modal-portal-teacher { background: linear-gradient(135deg, var(--deep-glacier-3) 0%, var(--deep-glacier-3-end) 100%); }
+
+        .modal-portal-body {
+            padding: 1.5rem 1.75rem 1.25rem;
+            background-color: var(--box-cream-white);
+        }
+
+        .modal-body {
+            background-color: var(--box-cream-white);
+        }
+
+        .auth-form-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 0.35rem;
+        }
+
+        .auth-input-wrap .input-group-text {
+            background-color: #F5EFE4;
+            border-color: #DDD4C4;
+            color: #556275;
+            border-right: none;
+            border-radius: 10px 0 0 10px;
+        }
+
+        .auth-input-wrap .form-control {
+            background-color: #FFFFFF;
+            border-color: #DDD4C4;
+            border-left: none;
+            font-size: 0.88rem;
+            padding: 0.65rem 0.85rem;
+        }
+
+        .auth-input-wrap .form-control:focus {
+            border-color: #2563EB;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .auth-input-wrap:focus-within .input-group-text {
+            border-color: #2563EB;
+            color: #2563EB;
+        }
+
+        .auth-submit-btn {
+            border-radius: 50px;
+            font-weight: 700;
+            padding: 0.7rem 1.5rem;
+            font-size: 0.95rem;
+            border: none;
+            color: #FFFFFF;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+            transition: all 0.2s ease;
+        }
+
+        .auth-submit-btn:hover {
+            transform: translateY(-1.5px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+            color: #FFFFFF;
+        }
+
+        /* -------------------------------------------------------------
+           5. RESPONSIVE MEDIA QUERIES
+           ------------------------------------------------------------- */
+        @media (max-width: 1199.98px) {
+            .portal-cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .portal-cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .portal-inst-address {
+                display: none;
+            }
+            .portal-inst-name {
+                font-size: 1rem;
+            }
+            .portal-brand-logo {
+                height: 44px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =============================================================
+         1. TOP INSTITUTIONAL HEADER BAR (MAKAUT Style)
+         ============================================================= -->
+    <header class="portal-top-header">
+        <div class="container-fluid px-3 px-md-4 px-xl-5">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                <!-- Left: College Logo, Name, Accreditations & Address -->
+                <a href="{% url 'accounts:home' %}" class="portal-brand-wrap">
+                    <img src="{% static 'images/bcet_logo_clean.png' %}" alt="BCET Logo" class="portal-brand-logo">
+                    <div>
+                        <div class="portal-inst-name">Bengal College of Engineering &amp; Technology, West Bengal</div>
+                        <div class="portal-inst-sub">formerly known as BCET Durgapur &bull; Approved by AICTE, New Delhi &bull; ISO 9001:2008 Certified</div>
+                        <div class="portal-inst-address">Main Campus: Shahid Sukumar Banerjee Sarani, Bidhannagar, Durgapur, Paschim Bardhaman - 713212 &bull; Affiliated to MAKAUT</div>
+                    </div>
+                </a>
+
+                <!-- Right: System Title, Back/Forward & Home Link, Status Badge -->
+                <div class="d-flex align-items-center gap-2.5 flex-wrap">
+                    <span class="portal-system-badge d-none d-lg-inline">COLLEGE MANAGEMENT SYSTEM</span>
+                    <div class="nav-history-group" role="group" aria-label="Browser navigation">
+                        <button type="button"
+                                id="navBackBtn"
+                                class="btn btn-sm btn-outline-primary rounded-pill btn-nav-history"
+                                data-bs-toggle="tooltip"
+                                data-bs-placement="bottom"
+                                title="Go back"
+                                aria-label="Go back"
+                                disabled>
+                            <i class="bi bi-arrow-left"></i>
+                        </button>
+                        <button type="button"
+                                id="navForwardBtn"
+                                class="btn btn-sm btn-outline-primary rounded-pill btn-nav-history"
+                                data-bs-toggle="tooltip"
+                                data-bs-placement="bottom"
+                                title="Go forward"
+                                aria-label="Go forward"
+                                disabled>
+                            <i class="bi bi-arrow-right"></i>
+                        </button>
+                        <a href="{% url 'accounts:home' %}" class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-bold btn-nav-home">
+                            <i class="bi bi-box-arrow-left me-1"></i>Home
+                        </a>
+                    </div>
+                    <span class="badge border bg-light text-secondary rounded-pill px-2.5 py-1.5 fw-normal d-none d-sm-inline-flex align-items-center gap-1">
+                        <i class="bi bi-shield-check text-success"></i>RBAC Online
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Top Accent Line -->
+    <div class="portal-accent-line"></div>
+
+
+    <!-- =============================================================
+         2. MAIN DESKTOP PORTAL TILES (MAKAUT Style)
+         ============================================================= -->
+    <main class="portal-main-container">
+
+        <!-- Django Flash Messages (Errors / Notices) -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show small d-flex align-items-center gap-2 mb-3 shadow-sm rounded-3" role="alert">
+                    {% if message.tags == 'error' or message.tags == 'danger' %}
+                        <i class="bi bi-exclamation-triangle-fill text-danger fs-5"></i>
+                    {% elif message.tags == 'success' %}
+                        <i class="bi bi-check-circle-fill text-success fs-5"></i>
+                    {% else %}
+                        <i class="bi bi-info-circle-fill text-primary fs-5"></i>
+                    {% endif %}
+                    <div class="flex-grow-1">{{ message }}</div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Row 1: 4 Main Portal Cards -->
+        <div class="portal-cards-grid">
+            <!-- 1. Student Portal (Dark Slate) -->
+            <button type="button" class="portal-card-btn portal-card-student" onclick="openLoginModal('STUDENT')">
+                <div class="portal-tile-left">
+                    <div class="portal-tile-icon-box">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                    <div>
+                        <h5 class="portal-tile-title">Student Portal</h5>
+                        <div class="portal-tile-subtitle">Click to continue as <strong>Student</strong>.</div>
+                    </div>
+                </div>
+                <div class="portal-tile-arrow">
+                    <i class="bi bi-chevron-right"></i>
+                </div>
+            </button>
+
+            <!-- 2. Admin Portal (Coral Red) -->
+            <button type="button" class="portal-card-btn portal-card-admin" onclick="openLoginModal('ADMIN')">
+                <div class="portal-tile-left">
+                    <div class="portal-tile-icon-box">
+                        <i class="bi bi-bank2"></i>
+                    </div>
+                    <div>
+                        <h5 class="portal-tile-title">Admin Portal</h5>
+                        <div class="portal-tile-subtitle">Click to continue as <strong>Admin</strong>.</div>
+                    </div>
+                </div>
+                <div class="portal-tile-arrow">
+                    <i class="bi bi-chevron-right"></i>
+                </div>
+            </button>
+
+            <!-- 3. Teacher Portal (Emerald Green) -->
+            <button type="button" class="portal-card-btn portal-card-teacher" onclick="openLoginModal('TEACHER')">
+                <div class="portal-tile-left">
+                    <div class="portal-tile-icon-box">
+                        <i class="bi bi-person-workspace"></i>
+                    </div>
+                    <div>
+                        <h5 class="portal-tile-title">Teacher Portal</h5>
+                        <div class="portal-tile-subtitle">Click to continue as <strong>Teacher</strong>.</div>
+                    </div>
+                </div>
+                <div class="portal-tile-arrow">
+                    <i class="bi bi-chevron-right"></i>
+                </div>
+            </button>
+
+            <!-- 4. College Portal (Golden Amber) -->
+            <a href="{% url 'accounts:home' %}" class="portal-card-btn portal-card-college">
+                <div class="portal-tile-left">
+                    <div class="portal-tile-icon-box">
+                        <i class="bi bi-display"></i>
+                    </div>
+                    <div>
+                        <h5 class="portal-tile-title">College Portal</h5>
+                        <div class="portal-tile-subtitle">Click to continue as <strong>College</strong>.</div>
+                    </div>
+                </div>
+                <div class="portal-tile-arrow">
+                    <i class="bi bi-chevron-right"></i>
+                </div>
+            </a>
+        </div>
+
+        <!-- Row 2: Card 5 (Magenta / Purple: Registration & Set Password) -->
+        <div class="row g-3 mb-4">
+            <div class="col-lg-3 col-md-6 col-12">
+                <button type="button" class="portal-card-btn portal-card-purple w-100" data-bs-toggle="modal" data-bs-target="#selfServiceModal">
+                    <div class="portal-tile-left">
+                        <div class="portal-tile-icon-box">
+                            <i class="bi bi-key-fill"></i>
+                        </div>
+                        <div>
+                            <h5 class="portal-tile-title">Registration &amp; Password</h5>
+                            <div class="portal-tile-subtitle">Click to <strong>Register</strong> or <strong>Set Password</strong>.</div>
+                        </div>
+                    </div>
+                    <div class="portal-tile-arrow">
+                        <i class="bi bi-chevron-right"></i>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+
+        <!-- =============================================================
+             3. SECTION: IMPORTANT INFORMATION & UPDATES
+             ============================================================= -->
+        <div class="info-section-header">
+            <div>
+                <h5 class="info-section-title">Important information &amp; updates</h5>
+                <div class="info-section-subtitle">Instructions, HelpDesk details, and latest news in one place.</div>
+            </div>
+            <div class="filter-pills-group">
+                <span class="filter-pill active" data-filter="all" onclick="filterSections('all')">All</span>
+                <span class="filter-pill" data-filter="instructions" onclick="filterSections('instructions')">Instructions</span>
+                <span class="filter-pill" data-filter="helpdesk" onclick="filterSections('helpdesk')">HelpDesk</span>
+                <span class="filter-pill" data-filter="news" onclick="filterSections('news')">News</span>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <!-- Left Column: Instructions & Technical Helpdesk -->
+            <div class="col-lg-8 col-md-7">
+                <!-- 1. Instructions Card -->
+                <div class="info-box-card" id="sectionInstructions">
+                    <div class="instructions-header">
+                        <strong class="d-block fw-bold" style="font-size: 0.92rem; color: var(--deep-glacier-primary);">Instructions</strong>
+                        <span class="text-secondary" style="font-size: 0.74rem;">Please read carefully before proceeding.</span>
+                    </div>
+                    <div class="instructions-body">
+                        <ul class="mb-0 ps-3">
+                            <li class="mb-1.5"><strong>Student Sign In:</strong> Students can log in using their registered <strong>University Roll Number</strong> (e.g. 12500124045), <strong>College Roll Number</strong>, or student email address.</li>
+                            <li class="mb-1.5"><strong>Faculty &amp; Teaching Staff:</strong> Log in using your designated <strong>Faculty ID</strong> (e.g. BCET-CSE-001) or staff institutional email.</li>
+                            <li class="mb-1.5"><strong>Administrator Oversight:</strong> Central administration accounts log in using authorized administrator credentials.</li>
+                            <li class="mb-1.5"><strong>Custom Password Choice:</strong> All passwords are set according to user choice (minimum 6 characters) and encrypted securely using PBKDF2 hashing.</li>
+                            <li><strong>New Registration:</strong> Newly enrolled students can self-register anytime through the <a href="{% url 'accounts:register' %}?role=STUDENT" class="fw-bold text-primary">Student Registration</a> portal.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 2. Technical HelpDesk Details Card -->
+                <div class="info-box-card" id="sectionHelpdesk">
+                    <div class="helpdesk-card-body">
+                        <strong class="d-block fw-bold mb-1" style="font-size: 0.92rem; color: var(--deep-glacier-primary);">Technical HelpDesk Details</strong>
+                        <div class="text-secondary small mb-3" style="font-size: 0.74rem;">Contact information for technical support.</div>
+
+                        <!-- Section: Registration & Portal Issues -->
+                        <div class="mb-3">
+                            <div class="helpdesk-subheading">For Online Registration &amp; Portal Login Issues</div>
+                            <div class="helpdesk-info-row">
+                                <i class="bi bi-telephone-fill text-primary"></i>
+                                <span><strong>Helpline:</strong> 9547187777, 9679848800, 7477794700</span>
+                            </div>
+                            <div class="helpdesk-info-row">
+                                <i class="bi bi-envelope-fill text-primary"></i>
+                                <span><strong>Email:</strong> <a href="mailto:skc@college.edu.in" class="text-decoration-none">skc@college.edu.in</a></span>
+                            </div>
+                            <div class="helpdesk-info-row">
+                                <i class="bi bi-clock-history text-primary"></i>
+                                <span><strong>24/7 Campus Care:</strong> +91-0343-2533189</span>
+                            </div>
+                        </div>
+
+                        <!-- Section: Technical Issues -->
+                        <div>
+                            <div class="helpdesk-subheading">For Technical &amp; System Administration</div>
+                            <div class="helpdesk-info-row">
+                                <i class="bi bi-laptop text-primary"></i>
+                                <span><strong>IT HelpDesk:</strong> <a href="mailto:helpdesk@college.edu" class="text-decoration-none">helpdesk@college.edu</a> &bull; Ext: 104</span>
+                            </div>
+                            <div class="helpdesk-info-row">
+                                <i class="bi bi-shield-check text-success"></i>
+                                <span><strong>Academic Affiliation:</strong> Maulana Abul Kalam Azad University of Technology (MAKAUT), West Bengal</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: News / Announcements -->
+            <div class="col-lg-4 col-md-5">
+                <div class="info-box-card" id="sectionNews">
+                    <div class="news-card-body">
+                        <strong class="d-block fw-bold mb-1" style="font-size: 0.92rem; color: var(--deep-glacier-primary);">News</strong>
+                        <div class="text-secondary small mb-3" style="font-size: 0.74rem;">Latest announcements and important updates.</div>
+
+                        {% if notices %}
+                            {% for notice in notices %}
+                                <div class="news-item">
+                                    <div class="fw-bold small text-dark mb-1">
+                                        <span class="news-badge-new">New</span>{{ notice.title }}
+                                    </div>
+                                    <div class="text-muted" style="font-size: 0.72rem;">
+                                        <i class="bi bi-calendar3 me-1"></i>Published: {{ notice.published_date|default:notice.created_at|date:"d M Y" }}
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="text-center py-5 text-muted small">
+                                <i class="bi bi-inbox fs-3 d-block mb-1 text-secondary opacity-50"></i>
+                                No active news found.
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+
+    <!-- =============================================================
+         4. ROLE-BASED SIGN IN MODAL
+         ============================================================= -->
+    <div class="modal fade" id="roleSignInModal" tabindex="-1" aria-labelledby="roleSignInModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                <!-- Modal Header (Dynamic Color & Icon) -->
+                <div class="modal-portal-header modal-portal-student d-flex align-items-center justify-content-between" id="modalPortalHeader">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="fs-4" id="modalPortalIcon"><i class="bi bi-mortarboard-fill"></i></span>
+                        <h5 class="modal-title fw-bold text-white mb-0" id="roleSignInModalLabel">Student Portal Sign In</h5>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <!-- Modal Body: Sign In Form -->
+                <div class="modal-portal-body">
+                    <!-- Form Non-Field Errors -->
+                    {% if form.non_field_errors %}
+                        {% for error in form.non_field_errors %}
+                            <div class="alert alert-danger small py-2 px-3 border-0 mb-3 rounded-3" role="alert">
+                                <i class="bi bi-exclamation-circle-fill me-1"></i>{{ error }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="post" action="{% url 'accounts:login' %}" novalidate id="portalModalLoginForm">
+                        {% csrf_token %}
+                        <input type="hidden" name="role" id="modalRoleInput" value="{{ selected_role|default:'STUDENT' }}">
+                        {% if request.GET.next %}
+                            <input type="hidden" name="next" value="{{ request.GET.next }}">
+                        {% endif %}
+
+                        <!-- Identifier Field -->
+                        <div class="mb-3">
+                            <label class="form-label auth-form-label" id="modalUsernameLabel">
+                                Email ID / University Roll No / Username
+                            </label>
+                            <div class="input-group auth-input-wrap">
+                                <span class="input-group-text"><i class="bi bi-mortarboard" id="modalUsernameIcon"></i></span>
+                                {{ form.username }}
+                            </div>
+                            {% if form.username.errors %}
+                                <div class="text-danger small mt-1">{{ form.username.errors.0 }}</div>
+                            {% endif %}
+                            <div class="form-text text-secondary mt-1" id="modalUsernameHelp" style="font-size: 0.71rem;">
+                                Students can enter their registered Email, University Roll No, or College Roll No.
+                            </div>
+                        </div>
+
+                        <!-- Password Field -->
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <label class="form-label auth-form-label mb-0">Security Password</label>
+                                <a href="{% url 'accounts:set_password' %}?role={{ selected_role|default:'STUDENT' }}" id="modalSetPassLink" class="text-decoration-none fw-semibold text-primary" style="font-size: 0.75rem;">
+                                    Set / Reset Password?
+                                </a>
+                            </div>
+                            <div class="input-group auth-input-wrap">
+                                <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                                {{ form.password }}
+                                <button class="btn btn-outline-secondary border bg-white text-muted" type="button" onclick="toggleModalPassword()" title="Show/Hide Password">
+                                    <i class="bi bi-eye" id="modalToggleEyeIcon"></i>
+                                </button>
+                            </div>
+                            {% if form.password.errors %}
+                                <div class="text-danger small mt-1">{{ form.password.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Action Submit Button -->
+                        <button type="submit" class="btn auth-submit-btn w-100 mt-2 mb-3 d-flex align-items-center justify-content-center gap-2" id="modalSubmitBtn" style="background: linear-gradient(135deg, var(--deep-glacier-1) 0%, var(--deep-glacier-1-end) 100%);">
+                            <span id="modalSubmitContent" class="d-inline-flex align-items-center gap-2">
+                                <i class="bi bi-box-arrow-in-right"></i>
+                                <span id="modalSubmitText">Sign In to Student Portal</span>
+                            </span>
+                        </button>
+                    </form>
+
+                    <!-- Modal Footer Registration Link -->
+                    <div class="text-center pt-2 border-top small" id="modalFooterBox">
+                        <span class="text-muted" id="modalFooterPrompt">New Student at BCET?</span>
+                        <a href="{% url 'accounts:register' %}?role=STUDENT" id="modalFooterLink" class="fw-bold text-primary text-decoration-none ms-1">
+                            Register Here &bull; Create Account &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =============================================================
+         5. SELF-SERVICE REGISTRATION & PASSWORD MODAL
+         ============================================================= -->
+    <div class="modal fade" id="selfServiceModal" tabindex="-1" aria-labelledby="selfServiceModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="modal-header text-white" style="background: linear-gradient(135deg, var(--deep-glacier-5) 0%, var(--deep-glacier-5-end) 100%);">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-key-fill fs-4"></i>
+                        <h5 class="modal-title fw-bold text-white mb-0" id="selfServiceModalLabel">Account Setup &amp; Password Management</h5>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="small text-muted mb-3">Choose the self-service operation you wish to perform:</p>
+
+                    <!-- Student Registration -->
+                    <a href="{% url 'accounts:register' %}?role=STUDENT" class="d-flex align-items-center justify-content-between p-3 mb-2.5 rounded-3 border text-decoration-none text-dark shadow-sm" style="background-color: #FFFDF8; border-color: var(--box-cream-border) !important;">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="p-2 rounded-3 bg-primary text-white"><i class="bi bi-mortarboard-fill fs-5"></i></span>
+                            <div>
+                                <strong class="d-block">New Student Self-Registration</strong>
+                                <span class="text-secondary small">Register your student account with custom password.</span>
+                            </div>
+                        </div>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </a>
+
+                    <!-- Faculty Registration -->
+                    <a href="{% url 'accounts:register' %}?role=TEACHER" class="d-flex align-items-center justify-content-between p-3 mb-2.5 rounded-3 border text-decoration-none text-dark shadow-sm" style="background-color: #FFFDF8; border-color: var(--box-cream-border) !important;">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="p-2 rounded-3 bg-success text-white"><i class="bi bi-person-workspace fs-5"></i></span>
+                            <div>
+                                <strong class="d-block">Faculty Registration / Claim Profile</strong>
+                                <span class="text-secondary small">Claim pre-loaded faculty profile &amp; configure password.</span>
+                            </div>
+                        </div>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </a>
+
+                    <!-- Set / Reset Password -->
+                    <a href="{% url 'accounts:set_password' %}" class="d-flex align-items-center justify-content-between p-3 mb-2.5 rounded-3 border text-decoration-none text-dark shadow-sm" style="background-color: #FFFDF8; border-color: var(--box-cream-border) !important;">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="p-2 rounded-3 bg-warning text-dark"><i class="bi bi-shield-lock-fill fs-5"></i></span>
+                            <div>
+                                <strong class="d-block">Set / Reset Security Password</strong>
+                                <span class="text-secondary small">Update or reset your password using your roll number or email.</span>
+                            </div>
+                        </div>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </a>
+
+                    <!-- Administrator Portal (Authorized Access Only) -->
+                    <a href="{% url 'accounts:login' %}?role=ADMIN" onclick="openLoginModal('ADMIN'); const m = bootstrap.Modal.getInstance(document.getElementById('selfServiceModal')); if(m) m.hide(); return false;" class="d-flex align-items-center justify-content-between p-3 rounded-3 border text-decoration-none text-dark shadow-sm" style="background-color: #FFFDF8; border-color: var(--box-cream-border) !important;">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="p-2 rounded-3 bg-danger text-white"><i class="bi bi-shield-lock-fill fs-5"></i></span>
+                            <div>
+                                <strong class="d-block">Administrator Portal</strong>
+                                <span class="text-secondary small">Authorized campus administration sign-in.</span>
+                            </div>
+                        </div>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =============================================================
+         6. FOOTER
+         ============================================================= -->
+    <footer class="py-3 text-center text-muted small mt-auto border-top" style="background-color: var(--box-cream-white); border-color: var(--box-cream-border) !important;">
+        <div class="container">
+            <div>&copy; 2026 Bengal College of Engineering &amp; Technology, Durgapur. All Rights Reserved.</div>
+            <div style="font-size: 0.72rem;">Maulana Abul Kalam Azad University of Technology (MAKAUT) Affiliated Institution</div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/nav_buttons.js' %}"></script>
+
+    <script>
+    const roleModalConfig = {
+        'STUDENT': {
+            title: 'Student Portal Sign In',
+            icon: '<i class="bi bi-mortarboard-fill"></i>',
+            headerClass: 'modal-portal-student',
+            btnColor: 'linear-gradient(135deg, var(--deep-glacier-1) 0%, var(--deep-glacier-1-end) 100%)',
+            btnText: 'Sign In to Student Portal',
+            label: 'Email ID / University Roll No / Username',
+            userIcon: 'bi-mortarboard',
+            helpText: 'Students can enter their registered Email, University Roll No, or College Roll No.',
+            placeholder: 'Enter University Roll No, College Roll, or Email',
+            footerPrompt: 'New Student at BCET?',
+            footerLink: 'Register Student &bull; Create Account &rarr;',
+            regUrl: "{% url 'accounts:register' %}?role=STUDENT"
+        },
+        'ADMIN': {
+            title: 'Administrator Portal Sign In',
+            icon: '<i class="bi bi-bank2"></i>',
+            headerClass: 'modal-portal-admin',
+            btnColor: 'linear-gradient(135deg, var(--deep-glacier-2) 0%, var(--deep-glacier-2-end) 100%)',
+            btnText: 'Sign In as Administrator',
+            label: 'Administrator Username / Institutional Email',
+            userIcon: 'bi-shield-lock-fill',
+            helpText: 'Enter your authorized administrator credentials.',
+            placeholder: 'Enter Administrator Username or Email',
+            footerPrompt: 'Administrator Portal:',
+            footerLink: 'Authorized Access Only &bull; IT Helpdesk &rarr;',
+            regUrl: "mailto:helpdesk@college.edu?subject=Administrator%20Account%20Request"
+        },
+        'TEACHER': {
+            title: 'Faculty & Teacher Portal Sign In',
+            icon: '<i class="bi bi-person-workspace"></i>',
+            headerClass: 'modal-portal-teacher',
+            btnColor: 'linear-gradient(135deg, var(--deep-glacier-3) 0%, var(--deep-glacier-3-end) 100%)',
+            btnText: 'Sign In to Faculty Portal',
+            label: 'Teacher ID / Faculty Email / Username',
+            userIcon: 'bi-person-badge',
+            helpText: 'Faculty can enter their Faculty ID (e.g. BCET-CSE-001) or Email.',
+            placeholder: 'Enter Faculty ID or Staff Email',
+            footerPrompt: 'New Faculty Member?',
+            footerLink: 'Register / Claim Faculty Profile &rarr;',
+            regUrl: "{% url 'accounts:register' %}?role=TEACHER"
+        }
+    };
+
+    function openLoginModal(role) {
+        const config = roleModalConfig[role] || roleModalConfig['STUDENT'];
+        const modalRoleInput = document.getElementById('modalRoleInput');
+        const modalHeader = document.getElementById('modalPortalHeader');
+        const modalTitle = document.getElementById('roleSignInModalLabel');
+        const modalIcon = document.getElementById('modalPortalIcon');
+        const modalSubmitBtn = document.getElementById('modalSubmitBtn');
+        const modalSubmitText = document.getElementById('modalSubmitText');
+        const modalUsernameLabel = document.getElementById('modalUsernameLabel');
+        const modalUsernameIcon = document.getElementById('modalUsernameIcon');
+        const modalUsernameHelp = document.getElementById('modalUsernameHelp');
+        const modalUsernameInput = document.querySelector('#portalModalLoginForm input[name="username"]');
+        const modalSetPassLink = document.getElementById('modalSetPassLink');
+        const modalFooterPrompt = document.getElementById('modalFooterPrompt');
+        const modalFooterLink = document.getElementById('modalFooterLink');
+
+        if (modalRoleInput) modalRoleInput.value = role;
+        if (modalHeader) {
+            modalHeader.className = 'modal-portal-header d-flex align-items-center justify-content-between ' + config.headerClass;
+        }
+        if (modalTitle) modalTitle.textContent = config.title;
+        if (modalIcon) modalIcon.innerHTML = config.icon;
+        if (modalSubmitBtn) modalSubmitBtn.style.background = config.btnColor;
+        if (modalSubmitText) modalSubmitText.textContent = config.btnText;
+        if (modalUsernameLabel) modalUsernameLabel.textContent = config.label;
+        if (modalUsernameIcon) modalUsernameIcon.className = 'bi ' + config.userIcon;
+        if (modalUsernameHelp) modalUsernameHelp.textContent = config.helpText;
+        if (modalUsernameInput) modalUsernameInput.placeholder = config.placeholder;
+        if (modalSetPassLink) modalSetPassLink.href = "{% url 'accounts:set_password' %}?role=" + role;
+        if (modalFooterPrompt) modalFooterPrompt.textContent = config.footerPrompt;
+        if (modalFooterLink) {
+            modalFooterLink.href = config.regUrl;
+            modalFooterLink.innerHTML = config.footerLink;
+        }
+
+        const modalElement = document.getElementById('roleSignInModal');
+        if (modalElement) {
+            const modal = new bootstrap.Modal(modalElement);
+            modal.show();
+        }
+    }
+
+    function toggleModalPassword() {
+        const passField = document.querySelector('#portalModalLoginForm input[name="password"]');
+        const eyeIcon = document.getElementById('modalToggleEyeIcon');
+        if (passField && eyeIcon) {
+            if (passField.type === 'password') {
+                passField.type = 'text';
+                eyeIcon.classList.remove('bi-eye');
+                eyeIcon.classList.add('bi-eye-slash');
+            } else {
+                passField.type = 'password';
+                eyeIcon.classList.remove('bi-eye-slash');
+                eyeIcon.classList.add('bi-eye');
+            }
+        }
+    }
+
+    function filterSections(filter, skipPush) {
+        const pills = document.querySelectorAll('.filter-pill');
+        pills.forEach(p => {
+            p.classList.toggle('active', p.getAttribute('data-filter') === filter);
+        });
+
+        const secInstructions = document.getElementById('sectionInstructions');
+        const secHelpdesk = document.getElementById('sectionHelpdesk');
+        const secNews = document.getElementById('sectionNews');
+
+        if (filter === 'all') {
+            if (secInstructions) secInstructions.style.display = 'block';
+            if (secHelpdesk) secHelpdesk.style.display = 'block';
+            if (secNews) secNews.style.display = 'block';
+        } else if (filter === 'instructions') {
+            if (secInstructions) secInstructions.style.display = 'block';
+            if (secHelpdesk) secHelpdesk.style.display = 'none';
+            if (secNews) secNews.style.display = 'none';
+        } else if (filter === 'helpdesk') {
+            if (secInstructions) secInstructions.style.display = 'none';
+            if (secHelpdesk) secHelpdesk.style.display = 'block';
+            if (secNews) secNews.style.display = 'none';
+        } else if (filter === 'news') {
+            if (secInstructions) secInstructions.style.display = 'none';
+            if (secHelpdesk) secHelpdesk.style.display = 'none';
+            if (secNews) secNews.style.display = 'block';
+        }
+
+        if (!skipPush && window.CMSHistory) {
+            window.CMSHistory.pushTabState({ type: 'login-filter', value: filter });
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        if (window.CMSHistory) {
+            window.CMSHistory.replaceTabState({ type: 'login-filter', value: 'all' });
+        }
+        // If there were form validation errors on submit, automatically re-open modal
+        {% if form.errors or form.non_field_errors %}
+            const role = "{{ selected_role|default:'STUDENT' }}";
+            openLoginModal(role);
+        {% else %}
+            // If URL contains explicit ?role=... or ?open=..., auto-open
+            const urlParams = new URLSearchParams(window.location.search);
+            const openRole = urlParams.get('open');
+            if (openRole && ['STUDENT', 'ADMIN', 'TEACHER'].includes(openRole.toUpperCase())) {
+                openLoginModal(openRole.toUpperCase());
+            }
+        {% endif %}
+    });
+    </script>
+</body>
+</html>

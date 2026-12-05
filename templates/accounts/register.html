@@ -1,0 +1,522 @@
+{% extends "base_auth.html" %}
+
+{% block title %}Institutional Portal Registration{% endblock %}
+
+{% block auth_content %}
+<style>
+    /* Full-width adaptive container matching device screen size seamlessly */
+    .auth-card-container {
+        width: 100%;
+        max-width: 100% !important;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .reg-section-label {
+        font-size: 0.76rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: var(--auth-navy-primary);
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        margin-bottom: 0.85rem;
+        padding-bottom: 0.35rem;
+        border-bottom: 2px solid #E0F2FE;
+    }
+    .reg-input-group .input-group-text {
+        background-color: #F8FAFC;
+        border-color: #E2E8F0;
+        color: #64748B;
+    }
+    .reg-input-group .form-control:focus, .reg-input-group .form-select:focus {
+        border-color: #0284C7;
+        box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+    .role-toggle-btn {
+        flex: 1;
+        padding: 0.55rem 0.75rem;
+        border-radius: 10px;
+        border: 1.5px solid #E2E8F0;
+        background: #FFFFFF;
+        font-weight: 600;
+        font-size: 0.82rem;
+        color: #475569;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        transition: all 0.2s ease;
+        text-decoration: none;
+    }
+    .role-toggle-btn:hover {
+        background: #F8FAFC;
+        color: var(--auth-blue-royal);
+        border-color: #93C5FD;
+    }
+    .role-toggle-btn.active {
+        background: #EFF6FF;
+        border-color: var(--auth-blue-royal);
+        color: var(--auth-blue-royal);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+    }
+</style>
+
+<!-- Registration Header -->
+<div class="text-center mb-3">
+    <div class="d-inline-flex align-items-center justify-content-center bg-primary-subtle text-primary rounded-circle mb-2" style="width: 54px; height: 54px; font-size: 1.6rem;">
+        <i class="bi bi-person-plus-fill" id="regHeaderIcon"></i>
+    </div>
+    <h3 class="fw-bold text-dark mb-1" id="regHeaderTitle" style="letter-spacing: -0.02em;">Portal Account Registration</h3>
+    <p class="text-muted small mb-0" id="regHeaderSubtitle">
+        Choose your role below, fill in your institutional details, and configure your personal security password.
+    </p>
+</div>
+
+<!-- Role Switcher Tabs (Student | Teacher | Admin) -->
+<div class="d-flex gap-2 p-1 bg-light rounded-3 mb-4 border">
+    <a href="?role=STUDENT" class="role-toggle-btn {% if selected_role == 'STUDENT' %}active{% endif %}" onclick="switchRole('STUDENT'); return false;" id="tabBtnStudent">
+        <i class="bi bi-mortarboard-fill"></i> Student
+    </a>
+    <a href="?role=TEACHER" class="role-toggle-btn {% if selected_role == 'TEACHER' %}active{% endif %}" onclick="switchRole('TEACHER'); return false;" id="tabBtnTeacher">
+        <i class="bi bi-person-workspace"></i> Faculty / Teacher
+    </a>
+    {% if request.user.is_authenticated and request.user.is_admin %}
+    <a href="?role=ADMIN" class="role-toggle-btn {% if selected_role == 'ADMIN' %}active{% endif %}" onclick="switchRole('ADMIN'); return false;" id="tabBtnAdmin">
+        <i class="bi bi-shield-lock-fill"></i> Administrator
+    </a>
+    {% endif %}
+</div>
+
+<!-- ============================================================== -->
+<!-- 1. STUDENT REGISTRATION FORM -->
+<!-- ============================================================== -->
+<form method="post" action="{% url 'accounts:register' %}" id="studentForm" style="{% if selected_role != 'STUDENT' %}display: none;{% endif %}" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="target_role" value="STUDENT">
+
+    <!-- Section: Personal Info -->
+    <div class="mb-3">
+        <div class="reg-section-label">
+            <i class="bi bi-person-lines-fill text-primary"></i> 1. Student Personal Details
+        </div>
+        <div class="row g-3 mb-2">
+            <div class="col-12 col-md-6 col-xl-3">
+                <label class="form-label small fw-semibold text-secondary mb-1">First Name <span class="text-danger">*</span></label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                    {{ student_form.first_name }}
+                </div>
+                {% if student_form.first_name.errors %}<div class="text-danger small mt-1">{{ student_form.first_name.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+                <label class="form-label small fw-semibold text-secondary mb-1">Last Name <span class="text-danger">*</span></label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                    {{ student_form.last_name }}
+                </div>
+                {% if student_form.last_name.errors %}<div class="text-danger small mt-1">{{ student_form.last_name.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-12 col-lg-6 col-xl-3">
+                <label class="form-label small fw-semibold text-secondary mb-1">Student Email Address <span class="text-danger">*</span></label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                    {{ student_form.email }}
+                </div>
+                {% if student_form.email.errors %}<div class="text-danger small mt-1">{{ student_form.email.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3 col-xl-1">
+                <label class="form-label small fw-semibold text-secondary mb-1">Gender <span class="text-danger">*</span></label>
+                {{ student_form.gender }}
+                {% if student_form.gender.errors %}<div class="text-danger small mt-1">{{ student_form.gender.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3 col-xl-2">
+                <label class="form-label small fw-semibold text-secondary mb-1">Contact Phone</label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                    {{ student_form.phone }}
+                </div>
+                {% if student_form.phone.errors %}<div class="text-danger small mt-1">{{ student_form.phone.errors.0 }}</div>{% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Section: Academic & Roll Numbers -->
+    <div class="mb-3">
+        <div class="reg-section-label">
+            <i class="bi bi-building-check text-primary"></i> 2. Academic &amp; Roll Information
+        </div>
+
+        <div class="row g-3 mb-2">
+            <div class="col-12 col-lg-6 col-xl-4">
+                <label class="form-label small fw-semibold text-secondary mb-1">Department / Branch <span class="text-danger">*</span></label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-diagram-3"></i></span>
+                    {{ student_form.department }}
+                </div>
+                {% if student_form.department.errors %}<div class="text-danger small mt-1">{{ student_form.department.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-12 col-sm-4 col-lg-2 col-xl-2">
+                <label class="form-label small fw-semibold text-secondary mb-1">Year of Study <span class="text-danger">*</span></label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-calendar3"></i></span>
+                    {{ student_form.academic_year }}
+                </div>
+                {% if student_form.academic_year.errors %}<div class="text-danger small mt-1">{{ student_form.academic_year.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-12 col-sm-4 col-lg-2 col-xl-1">
+                <label class="form-label small fw-semibold text-secondary mb-1">Sem <span class="text-danger">*</span></label>
+                {{ student_form.semester }}
+                {% if student_form.semester.errors %}<div class="text-danger small mt-1">{{ student_form.semester.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-12 col-sm-4 col-lg-2 col-xl-1">
+                <label class="form-label small fw-semibold text-secondary mb-1">Reg Year <span class="text-danger">*</span></label>
+                {{ student_form.registration_year }}
+                {% if student_form.registration_year.errors %}<div class="text-danger small mt-1">{{ student_form.registration_year.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-12 col-md-6 col-xl-2">
+                <label class="form-label small fw-semibold text-secondary mb-1">College Roll No <span class="text-danger">*</span></label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-card-text"></i></span>
+                    {{ student_form.college_roll_number }}
+                </div>
+                {% if student_form.college_roll_number.errors %}<div class="text-danger small mt-1">{{ student_form.college_roll_number.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-12 col-md-6 col-xl-2">
+                <label class="form-label small fw-semibold text-secondary mb-1">University Roll No <span class="text-danger">*</span></label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-mortarboard"></i></span>
+                    {{ student_form.university_roll_number }}
+                </div>
+                {% if student_form.university_roll_number.errors %}<div class="text-danger small mt-1">{{ student_form.university_roll_number.errors.0 }}</div>{% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Section: Student Password of Choice -->
+    <div class="mb-4">
+        <div class="reg-section-label">
+            <i class="bi bi-shield-lock-fill text-primary"></i> 3. Security Password (Set According to Choice)
+        </div>
+        <div class="row g-3">
+            <div class="col-12 col-md-6">
+                <label class="form-label small fw-semibold text-secondary mb-1">Choose Password <span class="text-danger">*</span></label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                    {{ student_form.password }}
+                    <button class="btn btn-outline-secondary" type="button" onclick="togglePass('regPassword', 'iconStu1')">
+                        <i class="bi bi-eye" id="iconStu1"></i>
+                    </button>
+                </div>
+                {% if student_form.password.errors %}<div class="text-danger small mt-1">{{ student_form.password.errors.0 }}</div>{% endif %}
+                <div class="form-text text-muted" style="font-size: 0.72rem;">Set according to user choice (min 4 characters).</div>
+            </div>
+            <div class="col-12 col-md-6">
+                <label class="form-label small fw-semibold text-secondary mb-1">Confirm Password <span class="text-danger">*</span></label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-check2-circle"></i></span>
+                    {{ student_form.confirm_password }}
+                    <button class="btn btn-outline-secondary" type="button" onclick="togglePass('regConfirmPassword', 'iconStu2')">
+                        <i class="bi bi-eye" id="iconStu2"></i>
+                    </button>
+                </div>
+                {% if student_form.confirm_password.errors %}<div class="text-danger small mt-1">{{ student_form.confirm_password.errors.0 }}</div>{% endif %}
+            </div>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100 py-2.5 fw-semibold shadow-sm d-flex align-items-center justify-content-center gap-2 mb-3" style="background: linear-gradient(135deg, #0284C7 0%, #0066CC 100%); border: none;">
+        <i class="bi bi-mortarboard-fill"></i> Complete Student Registration
+    </button>
+</form>
+
+<!-- ============================================================== -->
+<!-- 2. TEACHER / FACULTY REGISTRATION FORM -->
+<!-- ============================================================== -->
+<form method="post" action="{% url 'accounts:register' %}" id="teacherForm" style="{% if selected_role != 'TEACHER' %}display: none;{% endif %}" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="target_role" value="TEACHER">
+
+    <!-- Section: Faculty Details -->
+    <div class="mb-3">
+        <div class="reg-section-label">
+            <i class="bi bi-person-workspace text-success"></i> 1. Faculty Information
+        </div>
+        <div class="row g-3 mb-2">
+            <div class="col-12 col-md-6 col-xl-3">
+                <label class="form-label small fw-semibold text-secondary mb-1">First Name (e.g. Dr. Rajesh / Rajesh) <span class="text-danger">*</span></label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                    {{ teacher_form.first_name }}
+                </div>
+                {% if teacher_form.first_name.errors %}<div class="text-danger small mt-1">{{ teacher_form.first_name.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+                <label class="form-label small fw-semibold text-secondary mb-1">Last Name <span class="text-danger">*</span></label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                    {{ teacher_form.last_name }}
+                </div>
+                {% if teacher_form.last_name.errors %}<div class="text-danger small mt-1">{{ teacher_form.last_name.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-12 col-lg-6 col-xl-4">
+                <label class="form-label small fw-semibold text-secondary mb-1">Institutional Email ID <span class="text-danger">*</span></label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                    {{ teacher_form.email }}
+                </div>
+                {% if teacher_form.email.errors %}<div class="text-danger small mt-1">{{ teacher_form.email.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-12 col-lg-6 col-xl-2">
+                <label class="form-label small fw-semibold text-secondary mb-1">Phone Number</label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                    {{ teacher_form.phone }}
+                </div>
+                {% if teacher_form.phone.errors %}<div class="text-danger small mt-1">{{ teacher_form.phone.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-12 col-md-6 col-lg-4 col-xl-3">
+                <label class="form-label small fw-semibold text-secondary mb-1">Department <span class="text-danger">*</span></label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-diagram-3"></i></span>
+                    {{ teacher_form.department }}
+                </div>
+                {% if teacher_form.department.errors %}<div class="text-danger small mt-1">{{ teacher_form.department.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-12 col-md-6 col-lg-4 col-xl-3">
+                <label class="form-label small fw-semibold text-secondary mb-1">Designation <span class="text-danger">*</span></label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-award"></i></span>
+                    {{ teacher_form.designation }}
+                </div>
+                {% if teacher_form.designation.errors %}<div class="text-danger small mt-1">{{ teacher_form.designation.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-12 col-md-6 col-lg-4 col-xl-2">
+                <label class="form-label small fw-semibold text-secondary mb-1">Highest Qualification <span class="text-danger">*</span></label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-mortarboard"></i></span>
+                    {{ teacher_form.qualification }}
+                </div>
+                {% if teacher_form.qualification.errors %}<div class="text-danger small mt-1">{{ teacher_form.qualification.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-12 col-md-6 col-lg-6 col-xl-2">
+                <label class="form-label small fw-semibold text-secondary mb-1">Faculty ID (Optional)</label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-badge-ad"></i></span>
+                    {{ teacher_form.teacher_id }}
+                </div>
+                {% if teacher_form.teacher_id.errors %}<div class="text-danger small mt-1">{{ teacher_form.teacher_id.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-12 col-md-6 col-lg-6 col-xl-2">
+                <label class="form-label small fw-semibold text-secondary mb-1">Office / Room</label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-door-open"></i></span>
+                    {{ teacher_form.office_room }}
+                </div>
+                {% if teacher_form.office_room.errors %}<div class="text-danger small mt-1">{{ teacher_form.office_room.errors.0 }}</div>{% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Section: Teacher Password of Choice -->
+    <div class="mb-4">
+        <div class="reg-section-label">
+            <i class="bi bi-shield-lock-fill text-success"></i> 2. Security Password (Set According to Choice)
+        </div>
+        <div class="row g-3">
+            <div class="col-12 col-md-6">
+                <label class="form-label small fw-semibold text-secondary mb-1">Choose Password <span class="text-danger">*</span></label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                    {{ teacher_form.password }}
+                    <button class="btn btn-outline-secondary" type="button" onclick="togglePass('teacherRegPassword', 'iconTch1')">
+                        <i class="bi bi-eye" id="iconTch1"></i>
+                    </button>
+                </div>
+                {% if teacher_form.password.errors %}<div class="text-danger small mt-1">{{ teacher_form.password.errors.0 }}</div>{% endif %}
+                <div class="form-text text-muted" style="font-size: 0.72rem;">Set according to user choice (min 4 characters).</div>
+            </div>
+            <div class="col-12 col-md-6">
+                <label class="form-label small fw-semibold text-secondary mb-1">Confirm Password <span class="text-danger">*</span></label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-check2-circle"></i></span>
+                    {{ teacher_form.confirm_password }}
+                    <button class="btn btn-outline-secondary" type="button" onclick="togglePass('teacherRegConfirmPassword', 'iconTch2')">
+                        <i class="bi bi-eye" id="iconTch2"></i>
+                    </button>
+                </div>
+                {% if teacher_form.confirm_password.errors %}<div class="text-danger small mt-1">{{ teacher_form.confirm_password.errors.0 }}</div>{% endif %}
+            </div>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-success w-100 py-2.5 fw-semibold shadow-sm d-flex align-items-center justify-content-center gap-2 mb-3" style="background: linear-gradient(135deg, #16A34A 0%, #15803D 100%); border: none;">
+        <i class="bi bi-person-workspace"></i> Register Faculty Account
+    </button>
+</form>
+
+{% if request.user.is_authenticated and request.user.is_admin %}
+<!-- ============================================================== -->
+<!-- 3. ADMIN REGISTRATION FORM (Authorized Admin Only) -->
+<!-- ============================================================== -->
+<form method="post" action="{% url 'accounts:register' %}" id="adminForm" style="{% if selected_role != 'ADMIN' %}display: none;{% endif %}" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="target_role" value="ADMIN">
+
+    <div class="mb-3">
+        <div class="reg-section-label">
+            <i class="bi bi-shield-check text-danger"></i> 1. Administrator Credentials &amp; Key
+        </div>
+
+        <div class="row g-3 mb-2">
+            <div class="col-12 col-md-6">
+                <label class="form-label small fw-semibold text-secondary mb-1">First Name <span class="text-danger">*</span></label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                    {{ admin_form.first_name }}
+                </div>
+                {% if admin_form.first_name.errors %}<div class="text-danger small mt-1">{{ admin_form.first_name.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-12 col-md-6">
+                <label class="form-label small fw-semibold text-secondary mb-1">Last Name <span class="text-danger">*</span></label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                    {{ admin_form.last_name }}
+                </div>
+                {% if admin_form.last_name.errors %}<div class="text-danger small mt-1">{{ admin_form.last_name.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-12 col-md-6">
+                <label class="form-label small fw-semibold text-secondary mb-1">Admin Email <span class="text-danger">*</span></label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                    {{ admin_form.email }}
+                </div>
+                {% if admin_form.email.errors %}<div class="text-danger small mt-1">{{ admin_form.email.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-12 col-md-6">
+                <label class="form-label small fw-semibold text-secondary mb-1">Admin Username <span class="text-danger">*</span></label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-at"></i></span>
+                    {{ admin_form.username }}
+                </div>
+                {% if admin_form.username.errors %}<div class="text-danger small mt-1">{{ admin_form.username.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-12">
+                <label class="form-label small fw-semibold text-secondary mb-1">Institutional Security Key <span class="text-danger">*</span></label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-key-fill"></i></span>
+                    {{ admin_form.admin_passcode }}
+                </div>
+                {% if admin_form.admin_passcode.errors %}<div class="text-danger small mt-1">{{ admin_form.admin_passcode.errors.0 }}</div>{% endif %}
+                <div class="form-text text-muted" style="font-size: 0.72rem;">Passkey authorized by College IT Administration (e.g. BCET@ADMIN2026).</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section: Admin Password of Choice -->
+    <div class="mb-4">
+        <div class="reg-section-label">
+            <i class="bi bi-shield-lock-fill text-danger"></i> 2. Administrator Password (Set According to Choice)
+        </div>
+        <div class="row g-3">
+            <div class="col-12 col-md-6">
+                <label class="form-label small fw-semibold text-secondary mb-1">Choose Password <span class="text-danger">*</span></label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                    {{ admin_form.password }}
+                    <button class="btn btn-outline-secondary" type="button" onclick="togglePass('adminRegPassword', 'iconAdm1')">
+                        <i class="bi bi-eye" id="iconAdm1"></i>
+                    </button>
+                </div>
+                {% if admin_form.password.errors %}<div class="text-danger small mt-1">{{ admin_form.password.errors.0 }}</div>{% endif %}
+                <div class="form-text text-muted" style="font-size: 0.72rem;">Set according to user choice (min 4 characters).</div>
+            </div>
+            <div class="col-12 col-md-6">
+                <label class="form-label small fw-semibold text-secondary mb-1">Confirm Password <span class="text-danger">*</span></label>
+                <div class="input-group reg-input-group">
+                    <span class="input-group-text"><i class="bi bi-check2-circle"></i></span>
+                    {{ admin_form.confirm_password }}
+                    <button class="btn btn-outline-secondary" type="button" onclick="togglePass('adminRegConfirmPassword', 'iconAdm2')">
+                        <i class="bi bi-eye" id="iconAdm2"></i>
+                    </button>
+                </div>
+                {% if admin_form.confirm_password.errors %}<div class="text-danger small mt-1">{{ admin_form.confirm_password.errors.0 }}</div>{% endif %}
+            </div>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-danger w-100 py-2.5 fw-semibold shadow-sm d-flex align-items-center justify-content-center gap-2 mb-3" style="background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%); border: none;">
+        <i class="bi bi-shield-lock-fill"></i> Register Administrator Account
+    </button>
+</form>
+{% endif %}
+
+<!-- Sign In Link -->
+<div class="text-center pt-2 border-top">
+    <span class="text-muted small">Already have an institutional account?</span>
+    <a href="{% url 'accounts:login' %}" class="fw-semibold text-primary text-decoration-none small ms-1" id="loginRedirectLink">
+        Sign In Here <i class="bi bi-arrow-right"></i>
+    </a>
+</div>
+
+<script>
+    function togglePass(inputId, iconId) {
+        const inp = document.getElementById(inputId);
+        const icon = document.getElementById(iconId);
+        if (!inp || !icon) return;
+        if (inp.type === 'password') {
+            inp.type = 'text';
+            icon.classList.remove('bi-eye');
+            icon.classList.add('bi-eye-slash');
+        } else {
+            inp.type = 'password';
+            icon.classList.remove('bi-eye-slash');
+            icon.classList.add('bi-eye');
+        }
+    }
+
+    function switchRole(role, skipPush) {
+        const studentForm = document.getElementById('studentForm');
+        const teacherForm = document.getElementById('teacherForm');
+        const adminForm = document.getElementById('adminForm');
+        const btnStu = document.getElementById('tabBtnStudent');
+        const btnTch = document.getElementById('tabBtnTeacher');
+        const btnAdm = document.getElementById('tabBtnAdmin');
+        const headerIcon = document.getElementById('regHeaderIcon');
+        const headerTitle = document.getElementById('regHeaderTitle');
+        const loginLink = document.getElementById('loginRedirectLink');
+
+        if (btnStu) btnStu.classList.toggle('active', role === 'STUDENT');
+        if (btnTch) btnTch.classList.toggle('active', role === 'TEACHER');
+        if (btnAdm) btnAdm.classList.toggle('active', role === 'ADMIN');
+
+        if (studentForm) studentForm.style.display = (role === 'STUDENT') ? 'block' : 'none';
+        if (teacherForm) teacherForm.style.display = (role === 'TEACHER') ? 'block' : 'none';
+        if (adminForm) adminForm.style.display = (role === 'ADMIN') ? 'block' : 'none';
+
+        if (role === 'STUDENT') {
+            headerIcon.className = 'bi bi-mortarboard-fill';
+            headerTitle.textContent = 'Student Portal Registration';
+            if (loginLink) loginLink.href = "{% url 'accounts:login' %}?role=STUDENT";
+        } else if (role === 'TEACHER') {
+            headerIcon.className = 'bi bi-person-workspace';
+            headerTitle.textContent = 'Faculty & Teacher Registration';
+            if (loginLink) loginLink.href = "{% url 'accounts:login' %}?role=TEACHER";
+        } else {
+            headerIcon.className = 'bi bi-shield-lock-fill';
+            headerTitle.textContent = 'Administrator Registration';
+            if (loginLink) loginLink.href = "{% url 'accounts:login' %}?role=ADMIN";
+        }
+
+        if (!skipPush && window.CMSHistory) {
+            window.CMSHistory.pushTabState({ type: 'register-role', value: role }, '?role=' + encodeURIComponent(role));
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        if (window.CMSHistory) {
+            window.CMSHistory.replaceTabState({ type: 'register-role', value: "{{ selected_role|default:'STUDENT' }}" });
+        }
+    });
+</script>
+{% endblock %}

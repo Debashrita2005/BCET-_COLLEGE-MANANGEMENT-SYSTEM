@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Faculty Directory - College Management System{% endblock %}
+{% block page_title %}Faculty &amp; Teaching Staff{% endblock %}
+
+{% block content %}
+<!-- Search and Filter Bar -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-center">
+            <div class="col-md-4">
+                <label class="form-label small text-muted mb-1">Search Faculty</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" name="search" class="form-control" placeholder="Name, ID, Email..." value="{{ search_query }}">
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label small text-muted mb-1">Department</label>
+                <select name="department" class="form-select" onchange="this.form.submit()">
+                    <option value="">All Departments</option>
+                    {% for d in departments %}
+                        <option value="{{ d.id }}" {% if selected_dept|stringformat:"s" == d.id|stringformat:"s" %}selected{% endif %}>
+                            {{ d.name }} ({{ d.code }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label small text-muted mb-1">Designation</label>
+                <select name="designation" class="form-select" onchange="this.form.submit()">
+                    <option value="">All Designations</option>
+                    {% for desig_val, desig_label in designations %}
+                        <option value="{{ desig_val }}" {% if selected_designation == desig_val %}selected{% endif %}>
+                            {{ desig_label }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-2 text-md-end mt-md-4">
+                <a href="{% url 'teachers:teacher_add' %}" class="btn btn-primary w-100">
+                    <i class="bi bi-person-plus-fill me-1"></i>New Faculty
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Teachers Table -->
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-custom table-hover">
+                <thead>
+                    <tr>
+                        <th>Faculty ID</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Designation</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Assigned Subjects</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for teacher in teachers %}
+                        <tr>
+                            <td><span class="badge bg-light text-dark border">{{ teacher.teacher_id }}</span></td>
+                            <td>
+                                <a href="{% url 'teachers:teacher_detail' teacher.pk %}" class="fw-semibold text-decoration-none text-dark">
+                                    {{ teacher.name }}
+                                </a>
+                            </td>
+                            <td><span class="badge bg-primary-subtle text-primary">{{ teacher.department.code|default:"-" }}</span></td>
+                            <td>{{ teacher.designation }}</td>
+                            <td><small class="text-secondary">{{ teacher.email }}</small></td>
+                            <td>{{ teacher.phone|default:"-" }}</td>
+                            <td>
+                                <span class="badge bg-light text-dark border">
+                                    {{ teacher.assigned_subjects.count }} Subjects
+                                </span>
+                            </td>
+                            <td class="text-end">
+                                <div class="btn-group btn-group-sm">
+                                    <a href="{% url 'teachers:teacher_detail' teacher.pk %}" class="btn btn-light border" title="View Profile">
+                                        <i class="bi bi-eye text-primary"></i>
+                                    </a>
+                                    <a href="{% url 'teachers:teacher_edit' teacher.pk %}" class="btn btn-light border" title="Edit Faculty">
+                                        <i class="bi bi-pencil text-secondary"></i>
+                                    </a>
+                                    <a href="{% url 'teachers:teacher_delete' teacher.pk %}" class="btn btn-light border" title="Delete Faculty">
+                                        <i class="bi bi-trash text-danger"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="8" class="text-center py-5 text-muted">
+                                <i class="bi bi-person-x fs-2 d-block mb-2 text-secondary"></i>
+                                No faculty records found matching your filters.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

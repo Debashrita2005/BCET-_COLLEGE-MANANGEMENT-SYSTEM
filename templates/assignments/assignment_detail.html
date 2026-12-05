@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}{{ assignment.title }} - Assignment Detail{% endblock %}
+{% block page_title %}Assignment &amp; Submissions Review{% endblock %}
+
+{% block content %}
+<div class="row g-4 mb-4">
+    <!-- Assignment Specification Card -->
+    <div class="col-lg-5">
+        <div class="card h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h6 class="mb-0 fw-bold"><i class="bi bi-file-earmark-text text-primary me-2"></i>Assignment Brief</h6>
+                <span class="badge {% if assignment.is_expired %}bg-secondary{% else %}bg-success{% endif %}">
+                    {% if assignment.is_expired %}Closed{% else %}Active{% endif %}
+                </span>
+            </div>
+            <div class="card-body">
+                <h5 class="fw-bold mb-2">{{ assignment.title }}</h5>
+                <div class="text-muted small mb-3">
+                    Subject: <strong>{{ assignment.subject.name }} ({{ assignment.subject.code }})</strong> &bull; Semester {{ assignment.subject.semester }}
+                </div>
+
+                <div class="p-3 bg-light rounded mb-3 small" style="white-space: pre-line;">
+                    {{ assignment.description }}
+                </div>
+
+                <ul class="list-group list-group-flush small mb-3">
+                    <li class="list-group-item d-flex justify-content-between px-0">
+                        <span class="text-muted">Faculty In-Charge</span>
+                        <span class="fw-semibold">{{ assignment.teacher.name }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between px-0">
+                        <span class="text-muted">Deadline</span>
+                        <span class="fw-bold {% if assignment.is_expired %}text-danger{% else %}text-primary{% endif %}">
+                            {{ assignment.deadline|date:"d M Y, h:i A" }}
+                        </span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between px-0">
+                        <span class="text-muted">Total Submissions Received</span>
+                        <span class="badge bg-primary fs-6">{{ submissions.count }}</span>
+                    </li>
+                </ul>
+
+                {% if assignment.attachment %}
+                    <div class="mb-3">
+                        <a href="{{ assignment.attachment.url }}" target="_blank" class="btn btn-outline-primary btn-sm w-100">
+                            <i class="bi bi-download me-1"></i>Download Assignment Problem Sheet
+                        </a>
+                    </div>
+                {% endif %}
+
+                <div class="d-flex gap-2">
+                    <a href="{% url 'assignments:assignment_edit' assignment.pk %}" class="btn btn-light border btn-sm flex-grow-1">
+                        <i class="bi bi-pencil me-1"></i>Edit Brief
+                    </a>
+                    <a href="{% url 'assignments:assignment_list' %}" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-arrow-left me-1"></i>Back
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Submissions Roster -->
+    <div class="col-lg-7">
+        <div class="card h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h6 class="mb-0 fw-bold"><i class="bi bi-cloud-arrow-down-fill text-success me-2"></i>Student Submissions ({{ submissions.count }})</h6>
+            </div>
+            <div class="card-body p-0">
+                {% if submissions %}
+                    <div class="table-responsive">
+                        <table class="table table-custom table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Roll No</th>
+                                    <th>Student</th>
+                                    <th>Submitted At</th>
+                                    <th>Status</th>
+                                    <th>Score</th>
+                                    <th class="text-end">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for sub in submissions %}
+                                    <tr>
+                                        <td><span class="badge bg-light text-primary border">{{ sub.student.roll_number }}</span></td>
+                                        <td class="fw-semibold">{{ sub.student.name }}</td>
+                                        <td><small class="text-muted">{{ sub.submitted_at|date:"d M, H:i" }}</small></td>
+                                        <td>
+                                            {% if sub.status == 'Submitted' %}
+                                                <span class="badge bg-success-subtle text-success">On Time</span>
+                                            {% else %}
+                                                <span class="badge bg-warning-subtle text-warning">Late</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            {% if sub.marks_awarded is not None %}
+                                                <span class="fw-bold text-success">{{ sub.marks_awarded }}</span>
+                                            {% else %}
+                                                <span class="text-muted small">Pending</span>
+                                            {% endif %}
+                                        </td>
+                                        <td class="text-end">
+                                            <a href="{% url 'assignments:grade_submission' sub.pk %}" class="btn btn-sm btn-outline-primary">
+                                                <i class="bi bi-check2-square me-1"></i>Grade
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="p-5 text-center text-muted">
+                        <i class="bi bi-inbox fs-2 d-block mb-2 text-secondary"></i>
+                        <h6>No Submissions Received Yet</h6>
+                        <p class="small">Students enrolled in this course have not turned in any submissions yet.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

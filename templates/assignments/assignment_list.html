@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Assignments - College Management System{% endblock %}
+{% block page_title %}Academic Course Assignments{% endblock %}
+
+{% block content %}
+<!-- Filter & Action Bar -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-center">
+            <div class="col-md-6">
+                <label class="form-label small text-muted mb-1">Filter by Subject</label>
+                <select name="subject" class="form-select" onchange="this.form.submit()">
+                    <option value="">All Subjects</option>
+                    {% for s in subjects %}
+                        <option value="{{ s.id }}" {% if selected_subject|stringformat:"s" == s.id|stringformat:"s" %}selected{% endif %}>
+                            {{ s.code }} - {{ s.name }} (Sem {{ s.semester }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6 text-md-end mt-md-4">
+                {% if is_teacher or is_admin %}
+                    <a href="{% url 'assignments:assignment_create' %}" class="btn btn-primary">
+                        <i class="bi bi-plus-lg me-1"></i>Create Assignment
+                    </a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Assignments Table -->
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-custom table-hover">
+                <thead>
+                    <tr>
+                        <th>Assignment Title</th>
+                        <th>Subject</th>
+                        <th>Faculty</th>
+                        <th>Deadline</th>
+                        <th>Status</th>
+                        <th>Submissions</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in assignments %}
+                        <tr>
+                            <td>
+                                <a href="{% url 'assignments:assignment_detail' a.pk %}" class="fw-semibold text-decoration-none text-dark">
+                                    {{ a.title }}
+                                </a>
+                                {% if a.attachment %}
+                                    <span class="badge bg-light text-secondary border ms-1" title="Attachment available"><i class="bi bi-paperclip"></i></span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <strong>{{ a.subject.code }}</strong>
+                                <div class="small text-muted">{{ a.subject.course.code }} (Sem {{ a.subject.semester }})</div>
+                            </td>
+                            <td>{{ a.teacher.name }}</td>
+                            <td>
+                                <span class="{% if a.is_expired %}text-danger fw-semibold{% else %}text-secondary{% endif %}">
+                                    {{ a.deadline|date:"d M Y, h:i A" }}
+                                </span>
+                            </td>
+                            <td>
+                                {% if a.is_expired %}
+                                    <span class="badge bg-secondary">Closed</span>
+                                {% else %}
+                                    <span class="badge bg-success-subtle text-success">Active</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <span class="badge bg-primary-subtle text-primary fw-bold">
+                                    {{ a.submission_count }} Submitted
+                                </span>
+                            </td>
+                            <td class="text-end">
+                                <div class="btn-group btn-group-sm">
+                                    <a href="{% url 'assignments:assignment_detail' a.pk %}" class="btn btn-light border" title="View Submissions">
+                                        <i class="bi bi-eye text-primary"></i>
+                                    </a>
+                                    <a href="{% url 'assignments:assignment_edit' a.pk %}" class="btn btn-light border" title="Edit Assignment">
+                                        <i class="bi bi-pencil text-secondary"></i>
+                                    </a>
+                                    <a href="{% url 'assignments:assignment_delete' a.pk %}" class="btn btn-light border" title="Delete Assignment">
+                                        <i class="bi bi-trash text-danger"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="7" class="text-center py-5 text-muted">
+                                <i class="bi bi-file-earmark-x fs-2 d-block mb-2 text-secondary"></i>
+                                No assignments found matching the filter.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

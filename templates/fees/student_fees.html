@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}My Fee Status - Student Portal{% endblock %}
+{% block page_title %}My Institutional Fee Status{% endblock %}
+
+{% block content %}
+<!-- Financial Summary Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-4">
+        <div class="stat-card">
+            <div class="stat-icon stat-icon-blue">
+                <i class="bi bi-receipt"></i>
+            </div>
+            <div class="stat-info">
+                <div class="stat-value">₹{{ total_fees|floatformat:0 }}</div>
+                <div class="stat-label">Total Invoiced Fees</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-4">
+        <div class="stat-card">
+            <div class="stat-icon stat-icon-green">
+                <i class="bi bi-check2-circle"></i>
+            </div>
+            <div class="stat-info">
+                <div class="stat-value text-success">₹{{ total_paid|floatformat:0 }}</div>
+                <div class="stat-label">Total Paid Amount</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-4">
+        <div class="stat-card">
+            <div class="stat-icon {% if total_due > 0 %}stat-icon-red{% else %}stat-icon-green{% endif %}">
+                <i class="bi bi-wallet2"></i>
+            </div>
+            <div class="stat-info">
+                <div class="stat-value {% if total_due > 0 %}text-danger{% else %}text-success{% endif %}">₹{{ total_due|floatformat:0 }}</div>
+                <div class="stat-label">Total Outstanding Dues</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Semester Fee Invoices Table -->
+<div class="card">
+    <div class="card-header bg-white">
+        <h6 class="mb-0 fw-bold"><i class="bi bi-credit-card-2-front-fill text-primary me-2"></i>Semester Fee Statements</h6>
+    </div>
+    <div class="card-body p-0">
+        {% if fee_records %}
+            <div class="table-responsive">
+                <table class="table table-custom table-hover">
+                    <thead>
+                        <tr>
+                            <th>Academic Session</th>
+                            <th>Semester</th>
+                            <th>Total Fee</th>
+                            <th>Paid Amount</th>
+                            <th>Balance Due</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th class="text-end">Official Receipt</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for fee in fee_records %}
+                            <tr>
+                                <td class="fw-semibold">{{ fee.academic_year }}</td>
+                                <td>Semester {{ fee.semester }}</td>
+                                <td>₹{{ fee.total_fee }}</td>
+                                <td class="text-success fw-bold">₹{{ fee.paid_amount }}</td>
+                                <td class="{% if fee.due_amount > 0 %}text-danger fw-bold{% else %}text-muted{% endif %}">
+                                    ₹{{ fee.due_amount }}
+                                </td>
+                                <td><small class="text-muted">{{ fee.due_date|date:"d M Y" }}</small></td>
+                                <td>
+                                    <span class="badge bg-{{ fee.status_badge_class }}">
+                                        {{ fee.payment_status }}
+                                    </span>
+                                </td>
+                                <td class="text-end">
+                                    <a href="{% url 'fees:fee_receipt' fee.pk %}" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-printer me-1"></i>View Receipt
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="p-5 text-center text-muted">
+                <i class="bi bi-wallet-fill fs-2 d-block mb-2 text-secondary"></i>
+                <h6>No Fee Statements Found</h6>
+                <p class="small">There are currently no fee records associated with your account.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Submit Assignment - {{ assignment.title }}{% endblock %}
+{% block page_title %}Turn In Assignment{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h6 class="mb-0 fw-bold"><i class="bi bi-file-earmark-arrow-up text-primary me-2"></i>{{ assignment.title }}</h6>
+                <a href="{% url 'assignments:student_assignments' %}" class="btn btn-sm btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Back to Assignments
+                </a>
+            </div>
+            <div class="card-body p-4">
+                <div class="mb-4">
+                    <span class="badge bg-primary me-2">{{ assignment.subject.code }}</span>
+                    <span class="text-muted small">Faculty: <strong>{{ assignment.teacher.name }}</strong> &bull; Deadline: <strong class="text-danger">{{ assignment.deadline|date:"d M Y, h:i A" }}</strong></span>
+                    <p class="mt-2 text-secondary small bg-light p-3 rounded" style="white-space: pre-line;">{{ assignment.description }}</p>
+                    {% if assignment.attachment %}
+                        <div>
+                            <a href="{{ assignment.attachment.url }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-download me-1"></i>Download Reference Problem Sheet
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <hr>
+
+                <h6 class="fw-bold text-dark mb-3"><i class="bi bi-cloud-upload me-1 text-primary"></i>Your Submission</h6>
+
+                {% if existing_sub %}
+                    <div class="alert alert-info py-2 small mb-3">
+                        <i class="bi bi-info-circle me-1"></i>You already submitted this on {{ existing_sub.submitted_at|date:"d M Y, h:i A" }} (Status: <strong>{{ existing_sub.status }}</strong>). Uploading new files will update your submission.
+                    </div>
+                {% endif %}
+
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Upload Solution File (PDF, DOCX, ZIP, or Code)</label>
+                        {{ form.submission_file }}
+                        {% if form.submission_file.errors %}<div class="text-danger small">{{ form.submission_file.errors }}</div>{% endif %}
+                        {% if existing_sub and existing_sub.submission_file %}
+                            <div class="mt-1 small">Current file: <a href="{{ existing_sub.submission_file.url }}" target="_blank">{{ existing_sub.submission_file.name }}</a></div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Submission Notes / GitHub Repository Link / Documentation</label>
+                        {{ form.submission_text }}
+                        {% if form.submission_text.errors %}<div class="text-danger small">{{ form.submission_text.errors }}</div>{% endif %}
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 border-top pt-3">
+                        <a href="{% url 'assignments:student_assignments' %}" class="btn btn-light border">Cancel</a>
+                        <button type="submit" class="btn btn-primary px-4 fw-semibold">
+                            <i class="bi bi-cloud-arrow-up-fill me-1"></i>{% if existing_sub %}Update Submission{% else %}Turn In Assignment{% endif %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

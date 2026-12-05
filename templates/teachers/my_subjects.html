@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}My Assigned Subjects - Faculty Portal{% endblock %}
+{% block page_title %}My Assigned Teaching Subjects{% endblock %}
+
+{% block content %}
+<div class="card mb-4">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h6 class="mb-0 fw-bold"><i class="bi bi-book-half text-primary me-2"></i>Current Semester Teaching Subjects</h6>
+        <span class="badge bg-primary">{{ subjects_data|length }} Subjects Assigned</span>
+    </div>
+    <div class="card-body p-0">
+        {% if subjects_data %}
+            <div class="table-responsive">
+                <table class="table table-custom table-hover">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Subject Title</th>
+                            <th>Program</th>
+                            <th>Semester</th>
+                            <th>Credits</th>
+                            <th>Enrolled Students</th>
+                            <th class="text-end">Academic Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in subjects_data %}
+                            <tr>
+                                <td><span class="badge bg-light text-dark border fw-bold">{{ item.subject.code }}</span></td>
+                                <td class="fw-semibold">{{ item.subject.name }}</td>
+                                <td>{{ item.subject.course.code }}</td>
+                                <td>Semester {{ item.subject.semester }}</td>
+                                <td>{{ item.subject.credits }} Credits</td>
+                                <td>
+                                    <span class="badge bg-info-subtle text-info fw-medium">
+                                        {{ item.student_count }} Students
+                                    </span>
+                                </td>
+                                <td class="text-end">
+                                    <div class="btn-group btn-group-sm">
+                                        <a href="{% url 'attendance:take_attendance' %}?subject={{ item.subject.id }}&semester={{ item.subject.semester }}" class="btn btn-outline-primary">
+                                            <i class="bi bi-calendar-check me-1"></i>Attendance
+                                        </a>
+                                        <a href="{% url 'marks:enter_marks' %}?subject={{ item.subject.id }}&semester={{ item.subject.semester }}" class="btn btn-outline-success">
+                                            <i class="bi bi-pencil-square me-1"></i>Marks
+                                        </a>
+                                        <a href="{% url 'assignments:assignment_create' %}?subject={{ item.subject.id }}" class="btn btn-outline-secondary">
+                                            <i class="bi bi-file-earmark-plus me-1"></i>Assignment
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="p-5 text-center text-muted">
+                <i class="bi bi-journal-x fs-1 d-block mb-2 text-secondary"></i>
+                <h5>No Teaching Subjects Assigned</h5>
+                <p class="small">You do not have any subjects assigned in the academic catalog currently. Contact the Administrator.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

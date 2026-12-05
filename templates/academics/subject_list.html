@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Subjects Catalog - College Management System{% endblock %}
+{% block page_title %}Academic Subjects Catalog{% endblock %}
+
+{% block content %}
+<!-- Filters & Actions Header -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label small text-muted mb-1">Search Subject / Code</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" name="search" class="form-control" placeholder="Search by name or code..." value="{{ search|default:'' }}">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small text-muted mb-1">Filter by Department</label>
+                <select name="department" class="form-select" onchange="this.form.submit()">
+                    <option value="">All Departments</option>
+                    {% for d in departments %}
+                        <option value="{{ d.id }}" {% if selected_dept|stringformat:"s" == d.id|stringformat:"s" %}selected{% endif %}>
+                            {{ d.name }} ({{ d.code }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small text-muted mb-1">Filter by Course</label>
+                <select name="course" class="form-select" onchange="this.form.submit()">
+                    <option value="">All Courses</option>
+                    {% for c in courses %}
+                        <option value="{{ c.id }}" {% if selected_course|stringformat:"s" == c.id|stringformat:"s" %}selected{% endif %}>
+                            {{ c.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small text-muted mb-1">Semester</label>
+                <select name="semester" class="form-select" onchange="this.form.submit()">
+                    <option value="">All Semesters</option>
+                    {% for sem in "12345678"|make_list %}
+                        <option value="{{ sem }}" {% if selected_semester == sem %}selected{% endif %}>Semester {{ sem }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2 text-md-end">
+                <button type="submit" class="btn btn-outline-secondary me-1"><i class="bi bi-funnel"></i></button>
+                <a href="{% url 'academics:subject_add' %}" class="btn btn-primary">
+                    <i class="bi bi-plus-lg me-1"></i>Add Subject
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Subjects Table Card -->
+<div class="card">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+        <h6 class="mb-0 fw-bold"><i class="bi bi-book me-2 text-primary"></i>Curriculum Subjects ({{ subjects.count }})</h6>
+        <a href="{% url 'academics:course_list' %}" class="btn btn-sm btn-outline-primary">
+            <i class="bi bi-mortarboard me-1"></i>View by Degree Program
+        </a>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-3">Code</th>
+                        <th>Subject Title</th>
+                        <th>Department</th>
+                        <th>Course</th>
+                        <th>Semester</th>
+                        <th>Credits</th>
+                        <th>Assigned Faculty</th>
+                        <th class="text-end pe-3">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for subj in subjects %}
+                    <tr>
+                        <td class="ps-3"><span class="badge bg-light text-primary border">{{ subj.code }}</span></td>
+                        <td>
+                            <div class="fw-semibold text-dark">{{ subj.name }}</div>
+                            <span class="badge {% if subj.subject_type == 'Practical' %}bg-success-subtle text-success{% elif subj.subject_type == 'Sessional' %}bg-warning-subtle text-warning-emphasis{% elif subj.subject_type == 'Mandatory' %}bg-dark-subtle text-dark{% else %}bg-primary-subtle text-primary{% endif %}" style="font-size: 0.72rem;">
+                                {{ subj.subject_type }}
+                            </span>
+                        </td>
+                        <td>{{ subj.department.name }}</td>
+                        <td>{{ subj.course.name }}</td>
+                        <td><span class="badge bg-secondary">Sem {{ subj.semester }}</span></td>
+                        <td><span class="badge bg-info text-dark">{{ subj.credits }} Credits</span></td>
+                        <td>
+                            {% if subj.teacher %}
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="bi bi-person-badge text-primary"></i>
+                                    <div>
+                                        <span class="small fw-semibold">{{ subj.teacher.name }}</span>
+                                        <div class="text-muted" style="font-size: 0.75rem;">{{ subj.teacher.designation }}</div>
+                                    </div>
+                                </div>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">Unassigned</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end pe-3">
+                            {% if user_role == 'ADMIN' %}
+                                <a href="{% url 'academics:subject_edit' subj.pk %}" class="btn btn-sm btn-outline-secondary me-1" title="Edit Subject">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a href="{% url 'academics:subject_delete' subj.pk %}" class="btn btn-sm btn-outline-danger" title="Delete Subject">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            {% else %}
+                                <span class="text-muted small">View Only</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center py-5 text-muted">
+                            <i class="bi bi-inbox fs-1 d-block mb-2 text-secondary"></i>
+                            No subjects found matching the filter criteria.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

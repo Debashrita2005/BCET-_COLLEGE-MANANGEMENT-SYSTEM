@@ -1,0 +1,239 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sign In{% endblock %} | College Management Portal</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{% static 'images/bcet_logo_clean.png' %}">
+
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons 1.11.3 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Custom Theme Styles -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        :root {
+            --auth-navy-primary: #0F2D59;
+            --auth-blue-royal: #0284C7;
+            --auth-blue-accent: #0066CC;
+            --auth-bg-light: #F8FAFD;
+            --auth-text-dark: #0F172A;
+            --auth-text-muted: #64748B;
+            --auth-border: #E2E8F0;
+        }
+
+        body.auth-page {
+            font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(180deg, #F0F7FF 0%, #F8FAFD 50%, #EFF6FF 100%);
+            color: var(--auth-text-dark);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Top Institutional Header Bar */
+        .auth-top-header {
+            background: #FFFFFF;
+            border-bottom: 1px solid #E2E8F0;
+            padding: 0.75rem 0;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        .auth-brand-logo {
+            height: 48px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .auth-college-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--auth-navy-primary);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .auth-college-subtitle {
+            font-size: 0.73rem;
+            color: #64748B;
+            font-weight: 500;
+        }
+
+        /* Main Form Area (Fluid & Responsive across all screen sizes) */
+        .auth-main-area {
+            flex: 1 0 auto;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 1.5rem clamp(0.75rem, 2.5vw, 2.5rem);
+            width: 100%;
+        }
+
+        .auth-card-container {
+            width: 100%;
+            max-width: 1440px;
+            margin: auto;
+            padding: 0;
+            transition: max-width 0.25s ease;
+        }
+
+        /* Clean White Authentication Card */
+        .auth-main-card {
+            background: #FFFFFF;
+            border-radius: 20px;
+            border: 1px solid var(--auth-border);
+            box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(0, 0, 0, 0.02);
+            padding: clamp(1.25rem, 2.5vw, 2.5rem) clamp(1.1rem, 3vw, 2.75rem);
+            transition: box-shadow 0.3s ease, padding 0.25s ease;
+        }
+
+        /* Footer */
+        .auth-footer {
+            background: #FFFFFF;
+            border-top: 1px solid #E2E8F0;
+            padding: 1.1rem 0;
+            font-size: 0.78rem;
+            color: var(--auth-text-muted);
+        }
+
+        .auth-footer a {
+            color: var(--auth-blue-royal);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 575.98px) {
+            .auth-main-card {
+                padding: 1.5rem 1.25rem;
+                border-radius: 16px;
+            }
+            .auth-college-title {
+                font-size: 0.92rem;
+            }
+            .auth-brand-logo {
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body class="auth-page {% block body_class %}{% endblock %}">
+    <!-- Top Institutional Header Bar -->
+    <header class="auth-top-header">
+        <div class="container-fluid px-3 px-md-4 px-xl-5">
+            <div class="d-flex align-items-center justify-content-between">
+                <a href="{% url 'accounts:home' %}" class="d-flex align-items-center text-decoration-none gap-2.5">
+                    <img src="{% static 'images/bcet_logo_clean.png' %}" alt="BCET Logo" class="auth-brand-logo">
+                    <div>
+                        <div class="auth-college-title">Bengal College of Engineering &amp; Technology</div>
+                        <div class="auth-college-subtitle">Approved by AICTE, New Delhi | ISO 9001:2008 Certified</div>
+                    </div>
+                </a>
+                
+                <div class="d-flex align-items-center gap-2">
+                    <div class="nav-history-group" role="group" aria-label="Browser navigation">
+                        <button type="button"
+                                id="navBackBtn"
+                                class="btn btn-sm btn-outline-primary rounded-pill btn-nav-history"
+                                data-bs-toggle="tooltip"
+                                data-bs-placement="bottom"
+                                title="Go back"
+                                aria-label="Go back"
+                                disabled>
+                            <i class="bi bi-arrow-left"></i>
+                        </button>
+                        <button type="button"
+                                id="navForwardBtn"
+                                class="btn btn-sm btn-outline-primary rounded-pill btn-nav-history"
+                                data-bs-toggle="tooltip"
+                                data-bs-placement="bottom"
+                                title="Go forward"
+                                aria-label="Go forward"
+                                disabled>
+                            <i class="bi bi-arrow-right"></i>
+                        </button>
+                        <a href="{% url 'accounts:home' %}" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold auth-home-pill-btn btn-nav-home">
+                            <i class="bi bi-house me-1"></i>Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area: Centered Authentication Card -->
+    <main class="auth-main-area">
+        <div class="auth-card-container">
+            <div class="auth-main-card">
+                <!-- Django Flash Messages -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show small d-flex align-items-center gap-2 mb-3 shadow-sm border-0" role="alert">
+                            {% if message.tags == 'error' or message.tags == 'danger' %}
+                                <i class="bi bi-exclamation-triangle-fill text-danger fs-5"></i>
+                            {% elif message.tags == 'success' %}
+                                <i class="bi bi-check-circle-fill text-success fs-5"></i>
+                            {% else %}
+                                <i class="bi bi-info-circle-fill text-primary fs-5"></i>
+                            {% endif %}
+                            <div class="flex-grow-1">{{ message }}</div>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                {% block auth_content %}{% endblock %}
+            </div>
+        </div>
+    </main>
+
+    <!-- Clean Institutional Footer -->
+    {% block auth_footer %}
+    <footer class="auth-footer text-center">
+        <div class="container">
+            <div class="mb-1 fw-semibold text-secondary">
+                Bengal College of Engineering &amp; Technology &bull; College Management System
+            </div>
+            <div class="d-flex align-items-center justify-content-center gap-3 mb-1.5 flex-wrap">
+                <a href="{% url 'accounts:home' %}#contact">
+                    <i class="bi bi-geo-alt me-1"></i>Campus Contact
+                </a>
+                <span class="text-muted">&bull;</span>
+                <a href="mailto:skc@college.edu.in">
+                    <i class="bi bi-envelope-at me-1"></i>skc@college.edu.in
+                </a>
+                <span class="text-muted">&bull;</span>
+                <span class="text-secondary">
+                    <i class="bi bi-shield-lock me-1"></i>PBKDF2 Security
+                </span>
+            </div>
+            <div class="text-secondary opacity-75" style="font-size: 0.72rem;">
+                &copy; 2026 Bengal College of Engineering &amp; Technology. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+    {% endblock %}
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/nav_buttons.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

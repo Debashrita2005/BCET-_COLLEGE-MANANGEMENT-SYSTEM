@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Mark Attendance - College Management System{% endblock %}
+{% block page_title %}Mark / Update Class Attendance{% endblock %}
+
+{% block content %}
+<!-- Subject & Session Filter -->
+<div class="card mb-4">
+    <div class="card-header bg-white">
+        <h6 class="mb-0 fw-bold"><i class="bi bi-funnel text-primary me-2"></i>Select Lecture Details</h6>
+    </div>
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label small text-muted mb-1">Select Subject <span class="text-danger">*</span></label>
+                <select name="subject" class="form-select" required>
+                    <option value="">-- Choose Subject --</option>
+                    {% for subj in subjects %}
+                        <option value="{{ subj.id }}" {% if selected_subject and selected_subject.id == subj.id %}selected{% endif %}>
+                            {{ subj.code }} - {{ subj.name }} (Sem {{ subj.semester }} &bull; {{ subj.course.code }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label small text-muted mb-1">Lecture Date <span class="text-danger">*</span></label>
+                <input type="date" name="date" class="form-control" value="{{ selected_date }}" required>
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label small text-muted mb-1">Semester</label>
+                <input type="number" name="semester" class="form-control" value="{{ selected_semester|default:'' }}" placeholder="Sem (Auto)">
+            </div>
+
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-arrow-repeat me-1"></i>Load Students
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if selected_subject %}
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="subject_id" value="{{ selected_subject.id }}">
+        <input type="hidden" name="date" value="{{ selected_date }}">
+        <input type="hidden" name="semester" value="{{ selected_semester }}">
+
+        <div class="card">
+            <div class="card-header bg-white d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+                <div>
+                    <h6 class="mb-0 fw-bold text-primary">
+                        <i class="bi bi-person-check-fill me-2"></i>{{ selected_subject.name }} ({{ selected_subject.code }})
+                    </h6>
+                    <small class="text-muted">Date: <strong>{{ selected_date }}</strong> &bull; Semester: <strong>{{ selected_semester }}</strong> &bull; Enrolled: <strong>{{ students|length }} Students</strong></small>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn btn-sm btn-outline-success" onclick="markAll('Present')">
+                        <i class="bi bi-check-all me-1"></i>All Present
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="markAll('Absent')">
+                        <i class="bi bi-x-lg me-1"></i>All Absent
+                    </button>
+                </div>
+            </div>
+
+            <div class="card-body p-0">
+                {% if students %}
+                    <div class="table-responsive">
+                        <table class="table table-custom table-hover">
+                            <thead>
+                                <tr>
+                                    <th style="width: 80px;">#</th>
+                                    <th>Roll Number</th>
+                                    <th>Student Full Name</th>
+                                    <th>Program</th>
+                                    <th class="text-center" style="width: 240px;">Attendance Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for entry in student_entries %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+                                        <td><span class="badge bg-light text-primary border fw-semibold">{{ entry.student.roll_number }}</span></td>
+                                        <td class="fw-semibold">{{ entry.student.name }}</td>
+                                        <td>{{ entry.student.course.code }}</td>
+                                        <td class="text-center">
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <input type="radio" class="btn-check attendance-radio-present" 
+                                                       name="status_{{ entry.student.id }}" 
+                                                       id="pres_{{ entry.student.id }}" 
+                                                       value="Present" 
+                                                       autocomplete="off"
+                                                       {% if entry.status == 'Present' %}checked{% endif %}>
+                                                <label class="btn btn-outline-success" for="pres_{{ entry.student.id }}">
+                                                    <i class="bi bi-check-circle me-1"></i>Present
+                                                </label>
+
+                                                <input type="radio" class="btn-check attendance-radio-absent" 
+                                                       name="status_{{ entry.student.id }}" 
+                                                       id="abs_{{ entry.student.id }}" 
+                                                       value="Absent" 
+                                                       autocomplete="off"
+                                                       {% if entry.status == 'Absent' %}checked{% endif %}>
+                                                <label class="btn btn-outline-danger" for="abs_{{ entry.student.id }}">
+                                                    <i class="bi bi-x-circle me-1"></i>Absent
+                                                </label>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="p-4 border-top bg-light d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                        <div class="w-100" style="max-width: 450px;">
+                            <input type="text" name="remarks" class="form-control form-control-sm" placeholder="Optional session notes / topic covered...">
+                        </div>
+                        <button type="submit" class="btn btn-primary px-4 fw-semibold">
+                            <i class="bi bi-save me-1"></i>Submit Class Attendance
+                        </button>
+                    </div>
+                {% else %}
+                    <div class="p-5 text-center text-muted">
+                        <i class="bi bi-people-fill fs-2 d-block mb-2 text-secondary"></i>
+                        <h6>No Active Students Found</h6>
+                        <p class="small">There are no active students enrolled in {{ selected_subject.course.name }} for Semester {{ selected_semester }}.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </form>
+{% endif %}
+
+<script>
+function markAll(status) {
+    if (status === 'Present') {
+        document.querySelectorAll('.attendance-radio-present').forEach(el => el.checked = true);
+    } else {
+        document.querySelectorAll('.attendance-radio-absent').forEach(el => el.checked = true);
+    }
+}
+</script>
+{% endblock %}

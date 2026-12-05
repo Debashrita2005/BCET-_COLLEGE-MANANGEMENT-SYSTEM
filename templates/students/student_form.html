@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} - College Management System{% endblock %}
+{% block page_title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h6 class="mb-0 fw-bold"><i class="bi bi-person-plus-fill text-primary me-2"></i>{{ title }}</h6>
+                <a href="{% url 'students:student_list' %}" class="btn btn-sm btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Back to Directory
+                </a>
+            </div>
+            <div class="card-body p-4">
+                <form method="post">
+                    {% csrf_token %}
+
+                    <!-- 1. Account Details (Only for New Registration) -->
+                    {% if form.username %}
+                        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-shield-lock me-1"></i>Account &amp; Security Password Setup</h6>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Portal Username <span class="text-danger">*</span></label>
+                                {{ form.username }}
+                                {% if form.username.errors %}<div class="text-danger small mt-1">{{ form.username.errors.0 }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Institutional / Personal Email <span class="text-danger">*</span></label>
+                                {{ form.email }}
+                                {% if form.email.errors %}<div class="text-danger small mt-1">{{ form.email.errors.0 }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Chosen Security Password <span class="text-danger">*</span></label>
+                                {{ form.password }}
+                                {% if form.password.errors %}<div class="text-danger small mt-1">{{ form.password.errors.0 }}</div>{% endif %}
+                                <small class="text-muted d-block mt-1">{{ form.password.help_text|default:'Password set according to choice (min 6 chars)' }}</small>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Confirm Password <span class="text-danger">*</span></label>
+                                {{ form.confirm_password }}
+                                {% if form.confirm_password.errors %}<div class="text-danger small mt-1">{{ form.confirm_password.errors.0 }}</div>{% endif %}
+                            </div>
+                        </div>
+                        <hr>
+                    {% endif %}
+
+                    <!-- 2. Academic Enrollment -->
+                    <h6 class="fw-bold text-primary mb-3"><i class="bi bi-mortarboard me-1"></i>Academic Enrollment</h6>
+                    <div class="row g-3 mb-4">
+                        {% if form.student_id %}
+                            <div class="col-md-4">
+                                <label class="form-label">Student ID <span class="text-danger">*</span></label>
+                                {{ form.student_id }}
+                                {% if form.student_id.errors %}<div class="text-danger small">{{ form.student_id.errors }}</div>{% endif %}
+                            </div>
+                        {% endif %}
+                        {% if form.roll_number %}
+                            <div class="col-md-4">
+                                <label class="form-label">University Roll Number <span class="text-danger">*</span></label>
+                                {{ form.roll_number }}
+                                {% if form.roll_number.errors %}<div class="text-danger small">{{ form.roll_number.errors }}</div>{% endif %}
+                            </div>
+                        {% endif %}
+                        <div class="col-md-4">
+                            <label class="form-label">Department <span class="text-danger">*</span></label>
+                            {{ form.department }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Course / Program <span class="text-danger">*</span></label>
+                            {{ form.course }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Semester <span class="text-danger">*</span></label>
+                            {{ form.semester }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Admission Year <span class="text-danger">*</span></label>
+                            {{ form.admission_year }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Enrollment Status</label>
+                            {{ form.status }}
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- 3. Personal & Contact Information -->
+                    <h6 class="fw-bold text-primary mb-3"><i class="bi bi-person me-1"></i>Personal &amp; Guardian Information</h6>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">First Name <span class="text-danger">*</span></label>
+                            {{ form.first_name }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Last Name <span class="text-danger">*</span></label>
+                            {{ form.last_name }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Date of Birth</label>
+                            {{ form.dob }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Gender</label>
+                            {{ form.gender }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Student Contact Phone</label>
+                            {{ form.phone }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Guardian Name</label>
+                            {{ form.guardian_name }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Guardian Emergency Phone</label>
+                            {{ form.guardian_phone }}
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label">Residential Address</label>
+                            {{ form.address }}
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-top d-flex justify-content-end gap-2">
+                        <a href="{% url 'students:student_list' %}" class="btn btn-light border">Cancel</a>
+                        <button type="submit" class="btn btn-primary px-4">
+                            <i class="bi bi-check-lg me-1"></i>Save Student Record
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

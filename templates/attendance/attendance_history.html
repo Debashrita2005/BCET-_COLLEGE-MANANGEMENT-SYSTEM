@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Attendance History - College Management System{% endblock %}
+{% block page_title %}Class Attendance Logs &amp; Sessions{% endblock %}
+
+{% block content %}
+<!-- Filter Bar -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-center">
+            <div class="col-md-5">
+                <label class="form-label small text-muted mb-1">Filter by Subject</label>
+                <select name="subject" class="form-select" onchange="this.form.submit()">
+                    <option value="">All Subjects</option>
+                    {% for subj in subjects %}
+                        <option value="{{ subj.id }}" {% if selected_subject|stringformat:"s" == subj.id|stringformat:"s" %}selected{% endif %}>
+                            {{ subj.code }} - {{ subj.name }} (Sem {{ subj.semester }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small text-muted mb-1">Filter by Date</label>
+                <input type="date" name="date" class="form-control" value="{{ selected_date|default:'' }}" onchange="this.form.submit()">
+            </div>
+            <div class="col-md-3 text-md-end mt-md-4">
+                {% if is_teacher or is_admin %}
+                    <a href="{% url 'attendance:take_attendance' %}" class="btn btn-primary w-100">
+                        <i class="bi bi-calendar-check me-1"></i>Take Attendance
+                    </a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Sessions Table -->
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-custom table-hover">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Subject</th>
+                        <th>Semester</th>
+                        <th>Faculty / Instructor</th>
+                        <th>Present</th>
+                        <th>Absent</th>
+                        <th>Attendance %</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sess in sessions %}
+                        <tr>
+                            <td class="fw-semibold">{{ sess.date|date:"d M Y" }}</td>
+                            <td>
+                                <strong>{{ sess.subject.code }}</strong>
+                                <div class="small text-muted">{{ sess.subject.name }}</div>
+                            </td>
+                            <td>Sem {{ sess.semester }}</td>
+                            <td>{{ sess.teacher.name|default:"Not Assigned" }}</td>
+                            <td><span class="badge bg-success-subtle text-success">{{ sess.present_count }} Present</span></td>
+                            <td><span class="badge bg-danger-subtle text-danger">{{ sess.absent_count }} Absent</span></td>
+                            <td>
+                                {% widthratio sess.present_count sess.total_students 100 as pct %}
+                                <span class="badge {% if pct|add:0 >= 75 %}bg-success{% else %}bg-warning text-dark{% endif %}">
+                                    {{ pct }}%
+                                </span>
+                            </td>
+                            <td class="text-end">
+                                <a href="{% url 'attendance:session_detail' sess.pk %}" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye me-1"></i>View Session
+                                </a>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="8" class="text-center py-5 text-muted">
+                                <i class="bi bi-calendar-x fs-2 d-block mb-2 text-secondary"></i>
+                                No attendance sessions recorded yet.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

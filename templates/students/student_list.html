@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}Student Management - College Management System{% endblock %}
+{% block page_title %}Student Directory (Total: {{ total_count }}){% endblock %}
+
+{% block content %}
+<!-- Search and Filter Bar -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-center">
+            <div class="col-md-3">
+                <label class="form-label small text-muted mb-1">Search Student</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" name="search" class="form-control" placeholder="Name, Roll No, ID..." value="{{ search_query }}">
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label small text-muted mb-1">Department</label>
+                <select name="department" class="form-select" onchange="this.form.submit()">
+                    <option value="">All Departments</option>
+                    {% for d in departments %}
+                        <option value="{{ d.id }}" {% if selected_dept|stringformat:"s" == d.id|stringformat:"s" %}selected{% endif %}>
+                            {{ d.code }} - {{ d.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label small text-muted mb-1">Semester</label>
+                <select name="semester" class="form-select" onchange="this.form.submit()">
+                    <option value="">All Semesters</option>
+                    {% for sem in "12345678"|make_list %}
+                        <option value="{{ sem }}" {% if selected_sem == sem %}selected{% endif %}>Semester {{ sem }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label small text-muted mb-1">Status</label>
+                <select name="status" class="form-select" onchange="this.form.submit()">
+                    <option value="">All Statuses</option>
+                    <option value="Active" {% if selected_status == 'Active' %}selected{% endif %}>Active</option>
+                    <option value="Inactive" {% if selected_status == 'Inactive' %}selected{% endif %}>Inactive</option>
+                    <option value="Graduated" {% if selected_status == 'Graduated' %}selected{% endif %}>Graduated</option>
+                </select>
+            </div>
+
+            <div class="col-md-2 text-md-end mt-md-4">
+                {% if is_admin %}
+                    <a href="{% url 'students:student_add' %}" class="btn btn-primary w-100">
+                        <i class="bi bi-person-plus-fill me-1"></i>New Student
+                    </a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Student List Table -->
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-custom table-hover">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Full Name</th>
+                        <th>Roll Number</th>
+                        <th>Department</th>
+                        <th>Program</th>
+                        <th>Semester</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in page_obj %}
+                        <tr>
+                            <td><span class="badge bg-light text-dark border">{{ student.student_id }}</span></td>
+                            <td>
+                                <a href="{% url 'students:student_detail' student.pk %}" class="fw-semibold text-decoration-none text-dark">
+                                    {{ student.name }}
+                                </a>
+                            </td>
+                            <td><span class="fw-medium text-primary">{{ student.roll_number }}</span></td>
+                            <td>{{ student.department.code }}</td>
+                            <td><small class="text-muted">{{ student.course.code|default:"-" }}</small></td>
+                            <td>Sem {{ student.semester }}</td>
+                            <td><small class="text-secondary">{{ student.email }}</small></td>
+                            <td>
+                                {% if student.status == 'Active' %}
+                                    <span class="badge bg-success-subtle text-success">Active</span>
+                                {% elif student.status == 'Inactive' %}
+                                    <span class="badge bg-danger-subtle text-danger">Inactive</span>
+                                {% else %}
+                                    <span class="badge bg-secondary-subtle text-secondary">Graduated</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-end">
+                                <div class="btn-group btn-group-sm">
+                                    <a href="{% url 'students:student_detail' student.pk %}" class="btn btn-light border" title="View Profile">
+                                        <i class="bi bi-eye text-primary"></i>
+                                    </a>
+                                    {% if is_admin %}
+                                        <a href="{% url 'students:student_edit' student.pk %}" class="btn btn-light border" title="Edit Student">
+                                            <i class="bi bi-pencil text-secondary"></i>
+                                        </a>
+                                        <a href="{% url 'students:student_delete' student.pk %}" class="btn btn-light border" title="Delete Student">
+                                            <i class="bi bi-trash text-danger"></i>
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="9" class="text-center py-5 text-muted">
+                                <i class="bi bi-people fs-2 d-block mb-2 text-secondary"></i>
+                                No student records found.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    {% if page_obj.has_other_pages %}
+        <div class="card-footer bg-white border-top d-flex justify-content-between align-items-center py-3">
+            <span class="small text-muted">
+                Showing page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+            </span>
+            <ul class="pagination pagination-sm mb-0">
+                {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}&search={{ search_query }}&department={{ selected_dept }}&semester={{ selected_sem }}&status={{ selected_status }}">Previous</a>
+                    </li>
+                {% else %}
+                    <li class="page-item disabled"><span class="page-link">Previous</span></li>
+                {% endif %}
+
+                {% for num in page_obj.paginator.page_range %}
+                    {% if page_obj.number == num %}
+                        <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                    {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                        <li class="page-item"><a class="page-link" href="?page={{ num }}&search={{ search_query }}&department={{ selected_dept }}&semester={{ selected_sem }}&status={{ selected_status }}">{{ num }}</a></li>
+                    {% endif %}
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.next_page_number }}&search={{ search_query }}&department={{ selected_dept }}&semester={{ selected_sem }}&status={{ selected_status }}">Next</a>
+                    </li>
+                {% else %}
+                    <li class="page-item disabled"><span class="page-link">Next</span></li>
+                {% endif %}
+            </ul>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

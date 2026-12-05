@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+
+{% block title %}Faculty Dashboard - College Management System{% endblock %}
+{% block page_title %}Faculty Portal{% endblock %}
+
+{% block content %}
+{% if not teacher %}
+<div class="alert alert-warning">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+    Your faculty profile has not been assigned to a department yet. Please contact the administrator.
+</div>
+{% else %}
+<!-- Teacher Greeting Banner -->
+<div class="card mb-4 border-0 shadow-sm" style="background: linear-gradient(135deg, #1E3A8A 0%, #1E40AF 100%);">
+    <div class="card-body p-4 text-white">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="rounded-circle bg-white text-primary d-flex align-items-center justify-content-center fw-bold fs-3" style="width: 58px; height: 58px;">
+                        {{ teacher.name|make_list|first|upper }}
+                    </div>
+                    <div>
+                        <h4 class="fw-bold mb-1">Welcome, {{ teacher.name }}</h4>
+                        <p class="text-white-50 mb-0 small">
+                            {{ teacher.designation }} &bull; Department of {{ teacher.department.name }} &bull; ID: {{ teacher.teacher_id }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <a href="{% url 'attendance:take_attendance' %}" class="btn btn-light btn-sm fw-semibold me-2">
+                    <i class="bi bi-calendar-check me-1"></i>Mark Attendance
+                </a>
+                <a href="{% url 'assignments:assignment_create' %}" class="btn btn-outline-light btn-sm fw-semibold">
+                    <i class="bi bi-plus-circle me-1"></i>New Assignment
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Faculty Metric Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon stat-icon-blue">
+                <i class="bi bi-book-half"></i>
+            </div>
+            <div class="stat-info">
+                <div class="stat-value">{{ assigned_subjects.count }}</div>
+                <div class="stat-label">Assigned Subjects</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon stat-icon-cyan">
+                <i class="bi bi-people-fill"></i>
+            </div>
+            <div class="stat-info">
+                <div class="stat-value">{{ assigned_students_count }}</div>
+                <div class="stat-label">Department Students</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon stat-icon-amber">
+                <i class="bi bi-clock-history"></i>
+            </div>
+            <div class="stat-info">
+                <div class="stat-value">{{ today_classes.count }}</div>
+                <div class="stat-label">Today's Lectures</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon stat-icon-green">
+                <i class="bi bi-file-earmark-text-fill"></i>
+            </div>
+            <div class="stat-info">
+                <div class="stat-value">{{ recent_assignments.count }}</div>
+                <div class="stat-label">Active Assignments</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Sections Row -->
+<div class="row g-4">
+    <!-- Today's Schedule -->
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h6 class="mb-0 fw-bold">
+                    <i class="bi bi-calendar-day text-primary me-2"></i>Today's Class Schedule ({{ current_day }})
+                </h6>
+                <a href="{% url 'timetable:view_timetable' %}" class="small text-decoration-none">Full Timetable &rarr;</a>
+            </div>
+            <div class="card-body p-0">
+                {% if today_classes %}
+                    <div class="list-group list-group-flush">
+                        {% for slot in today_classes %}
+                            <div class="list-group-item p-3 d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="fw-semibold text-primary mb-1">
+                                        {{ slot.start_time|time:"H:i" }} - {{ slot.end_time|time:"H:i" }}
+                                    </div>
+                                    <h6 class="mb-0">{{ slot.subject.name }} ({{ slot.subject.code }})</h6>
+                                    <small class="text-muted">
+                                        <i class="bi bi-geo-alt me-1"></i>{{ slot.room_number }} &bull; Sem {{ slot.semester }}
+                                    </small>
+                                </div>
+                                <div>
+                                    <a href="{% url 'attendance:take_attendance' %}?subject={{ slot.subject.id }}&semester={{ slot.semester }}" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-check2-circle me-1"></i>Take Attendance
+                                    </a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="p-4 text-center text-muted small">
+                        <i class="bi bi-calendar-x fs-3 d-block text-secondary mb-2"></i>
+                        No lectures scheduled for you today ({{ current_day }}).
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Assigned Subjects Table -->
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h6 class="mb-0 fw-bold"><i class="bi bi-journal-text text-success me-2"></i>My Teaching Subjects</h6>
+                <a href="{% url 'teachers:my_subjects' %}" class="small text-decoration-none">Details &rarr;</a>
+            </div>
+            <div class="card-body p-0">
+                {% if assigned_subjects %}
+                    <div class="table-responsive">
+                        <table class="table table-custom table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Subject Name</th>
+                                    <th>Semester</th>
+                                    <th>Quick Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for subj in assigned_subjects %}
+                                    <tr>
+                                        <td><span class="badge bg-light text-dark border">{{ subj.code }}</span></td>
+                                        <td class="fw-medium">{{ subj.name }}</td>
+                                        <td>Sem {{ subj.semester }}</td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm">
+                                                <a href="{% url 'attendance:take_attendance' %}?subject={{ subj.id }}&semester={{ subj.semester }}" class="btn btn-light border" title="Mark Attendance">
+                                                    <i class="bi bi-calendar-check text-primary"></i>
+                                                </a>
+                                                <a href="{% url 'marks:enter_marks' %}?subject={{ subj.id }}&semester={{ subj.semester }}" class="btn btn-light border" title="Enter Marks">
+                                                    <i class="bi bi-pencil-square text-success"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="p-4 text-center text-muted small">No subjects assigned yet.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

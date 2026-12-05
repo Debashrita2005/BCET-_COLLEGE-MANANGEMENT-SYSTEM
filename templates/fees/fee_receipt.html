@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Fee Receipt #{{ fee.id }} - College CMS{% endblock %}
+{% block page_title %}Official Fee Invoice &amp; Receipt{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <a href="javascript:history.back()" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-arrow-left me-1"></i>Back
+            </a>
+            <button onclick="window.print()" class="btn btn-primary btn-sm">
+                <i class="bi bi-printer me-1"></i>Print Official Receipt
+            </button>
+        </div>
+
+        <div class="card shadow-sm border p-4 p-md-5 bg-white" id="printableReceipt">
+            <!-- Institutional Header -->
+            <div class="text-center pb-4 mb-4 border-bottom">
+                <div class="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-circle mb-2" style="width: 52px; height: 52px; font-size: 1.5rem;">
+                    <i class="bi bi-mortarboard-fill"></i>
+                </div>
+                <h4 class="fw-bold mb-1 text-primary">COLLEGE MANAGEMENT SYSTEM</h4>
+                <p class="text-muted small mb-1">Affiliated University &bull; Approved Academic Institute</p>
+                <div class="badge bg-light text-dark border px-3 py-2 fw-semibold">FEE PAYMENT ACKNOWLEDGEMENT RECEIPT</div>
+            </div>
+
+            <!-- Receipt Meta -->
+            <div class="row g-3 mb-4 small">
+                <div class="col-6">
+                    <div><strong>Receipt Reference:</strong> #CMS-FEE-{{ fee.id|stringformat:"05d" }}</div>
+                    <div><strong>Date Generated:</strong> {{ fee.updated_at|date:"d M Y, h:i A" }}</div>
+                    <div><strong>Academic Session:</strong> {{ fee.academic_year }} (Semester {{ fee.semester }})</div>
+                </div>
+                <div class="col-6 text-end">
+                    <div><strong>Student Name:</strong> {{ fee.student.name }}</div>
+                    <div><strong>University Roll No:</strong> {{ fee.student.roll_number }}</div>
+                    <div><strong>Program:</strong> {{ fee.student.course.name }}</div>
+                    <div><strong>Department:</strong> {{ fee.student.department.name }}</div>
+                </div>
+            </div>
+
+            <!-- Particulars Table -->
+            <div class="table-responsive mb-4">
+                <table class="table table-bordered mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Particulars / Description</th>
+                            <th class="text-end">Amount (INR)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <strong>Institutional Semester Tuition &amp; Academic Services</strong><br>
+                                <small class="text-muted">{{ fee.remarks|default:"Includes Tuition fee, Laboratory usage, Library, and Development fees" }}</small>
+                            </td>
+                            <td class="text-end fw-semibold">₹{{ fee.total_fee }}</td>
+                        </tr>
+                    </tbody>
+                    <tfoot class="table-light">
+                        <tr>
+                            <th class="text-end">Total Prescribed Fee:</th>
+                            <th class="text-end">₹{{ fee.total_fee }}</th>
+                        </tr>
+                        <tr>
+                            <th class="text-end text-success">Total Amount Received:</th>
+                            <th class="text-end text-success">₹{{ fee.paid_amount }}</th>
+                        </tr>
+                        <tr>
+                            <th class="text-end text-danger">Remaining Balance Due:</th>
+                            <th class="text-end text-danger">₹{{ fee.due_amount }}</th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <div>
+                    <strong>Payment Status:</strong>
+                    <span class="badge bg-{{ fee.status_badge_class }} fs-6 ms-1">{{ fee.payment_status }}</span>
+                </div>
+                <div class="small text-muted">
+                    Due Date: <strong>{{ fee.due_date|date:"d M Y" }}</strong>
+                </div>
+            </div>
+
+            <!-- Signatures -->
+            <div class="row pt-4 text-center small text-muted border-top">
+                <div class="col-6 text-start">
+                    <div style="height: 40px;"></div>
+                    <div>Student / Depositor Signature</div>
+                </div>
+                <div class="col-6 text-end">
+                    <div style="height: 40px;"></div>
+                    <div class="fw-semibold text-dark">Accounts Officer &bull; Institutional Bursar</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

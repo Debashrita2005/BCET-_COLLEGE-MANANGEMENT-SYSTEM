@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}My Academic Results & Grades - Student Portal{% endblock %}
+{% block page_title %}Academic Grade Card{% endblock %}
+
+{% block content %}
+<div class="row align-items-center justify-content-between mb-4">
+    <div class="col-md-6">
+        <form method="get" class="d-flex align-items-center gap-2">
+            <label class="fw-semibold text-muted small text-nowrap">Filter by Semester:</label>
+            <select name="semester" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
+                {% for sem in available_semesters %}
+                    <option value="{{ sem }}" {% if selected_semester|stringformat:"s" == sem|stringformat:"s" %}selected{% endif %}>
+                        Semester {{ sem }}
+                    </option>
+                {% endfor %}
+            </select>
+        </form>
+    </div>
+    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+        <button onclick="window.print()" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-printer me-1"></i>Print Grade Sheet
+        </button>
+    </div>
+</div>
+
+<!-- Performance Summary Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon stat-icon-blue">
+                <i class="bi bi-calculator"></i>
+            </div>
+            <div class="stat-info">
+                <div class="stat-value">{{ total_obtained|floatformat:1 }}</div>
+                <div class="stat-label">Total Marks (out of {{ total_max|floatformat:0 }})</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon {% if semester_pct >= 60 %}stat-icon-green{% elif semester_pct >= 40 %}stat-icon-amber{% else %}stat-icon-red{% endif %}">
+                <i class="bi bi-percent"></i>
+            </div>
+            <div class="stat-info">
+                <div class="stat-value">{{ semester_pct }}%</div>
+                <div class="stat-label">Semester Percentage</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon stat-icon-green">
+                <i class="bi bi-check-circle-fill"></i>
+            </div>
+            <div class="stat-info">
+                <div class="stat-value">{{ passed_count }}</div>
+                <div class="stat-label">Evaluations Cleared</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon {% if failed_count == 0 %}stat-icon-cyan{% else %}stat-icon-red{% endif %}">
+                <i class="bi bi-award-fill"></i>
+            </div>
+            <div class="stat-info">
+                {% if failed_count == 0 and marks %}
+                    <div class="stat-value text-success">PASSED</div>
+                {% elif failed_count > 0 %}
+                    <div class="stat-value text-danger">{{ failed_count }} Backlog</div>
+                {% else %}
+                    <div class="stat-value">-</div>
+                {% endif %}
+                <div class="stat-label">Academic Standing</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Printable Grade Sheet Card -->
+<div class="card shadow-sm" id="printableGradeCard">
+    <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+        <div>
+            <h5 class="fw-bold mb-1 text-primary">Department of {{ student.department.name }}</h5>
+            <div class="text-muted small">
+                Statement of Marks &bull; {{ student.course.name }} &bull; Semester {{ selected_semester }}
+            </div>
+        </div>
+        <div class="text-end">
+            <div class="fw-bold text-dark">{{ student.name }}</div>
+            <div class="small text-muted">Roll No: {{ student.roll_number }}</div>
+        </div>
+    </div>
+
+    <div class="card-body p-0">
+        {% if marks %}
+            <div class="table-responsive">
+                <table class="table table-custom table-bordered mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Code</th>
+                            <th>Subject Title</th>
+                            <th>Assessment Type</th>
+                            <th>Credits</th>
+                            <th class="text-center">Max Marks</th>
+                            <th class="text-center">Marks Obtained</th>
+                            <th class="text-center">Percentage</th>
+                            <th class="text-center">Grade</th>
+                            <th class="text-center">Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for m in marks %}
+                            <tr>
+                                <td><span class="badge bg-light text-dark border fw-bold">{{ m.subject.code }}</span></td>
+                                <td class="fw-semibold">{{ m.subject.name }}</td>
+                                <td>{{ m.exam_type }}</td>
+                                <td>{{ m.subject.credits }}</td>
+                                <td class="text-center">{{ m.maximum_marks|floatformat:0 }}</td>
+                                <td class="text-center fw-bold">{{ m.marks_obtained }}</td>
+                                <td class="text-center">{{ m.percentage }}%</td>
+                                <td class="text-center">
+                                    <span class="badge {% if m.grade == 'A+' or m.grade == 'A' %}bg-success{% elif m.grade == 'F' %}bg-danger{% else %}bg-primary{% endif %}">
+                                        {{ m.grade }}
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    {% if m.result_status == 'Pass' %}
+                                        <span class="text-success fw-bold"><i class="bi bi-check-lg me-1"></i>Pass</span>
+                                    {% else %}
+                                        <span class="text-danger fw-bold"><i class="bi bi-x-lg me-1"></i>Fail</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot class="table-light fw-bold">
+                        <tr>
+                            <td colspan="4" class="text-end">Grand Total:</td>
+                            <td class="text-center">{{ total_max|floatformat:0 }}</td>
+                            <td class="text-center text-primary">{{ total_obtained|floatformat:1 }}</td>
+                            <td class="text-center">{{ semester_pct }}%</td>
+                            <td colspan="2" class="text-center">
+                                {% if failed_count == 0 %}
+                                    <span class="text-success">RESULT: PASSED</span>
+                                {% else %}
+                                    <span class="text-danger">RESULT: BACKLOG ({{ failed_count }})</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        {% else %}
+            <div class="p-5 text-center text-muted">
+                <i class="bi bi-journal-x fs-1 d-block mb-2 text-secondary"></i>
+                <h6>No Marks Recorded for Semester {{ selected_semester }}</h6>
+                <p class="small">The evaluation scores for this semester have not been finalized or published yet.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

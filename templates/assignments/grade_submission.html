@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Evaluate Submission - {{ submission.student.name }}{% endblock %}
+{% block page_title %}Evaluate Student Submission{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h6 class="mb-0 fw-bold"><i class="bi bi-award text-primary me-2"></i>Evaluate Student Work</h6>
+                <a href="{% url 'assignments:assignment_detail' submission.assignment.pk %}" class="btn btn-sm btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Back
+                </a>
+            </div>
+            <div class="card-body p-4">
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h5 class="fw-bold mb-0">{{ submission.student.name }}</h5>
+                        <span class="badge bg-light text-primary border">{{ submission.student.roll_number }}</span>
+                    </div>
+                    <div class="text-muted small mb-3">
+                        Assignment: <strong>{{ submission.assignment.title }}</strong> &bull; Subject: {{ submission.assignment.subject.code }}
+                    </div>
+
+                    <div class="p-3 bg-light rounded mb-3 small">
+                        <div class="mb-1">
+                            <strong>Submitted:</strong> {{ submission.submitted_at|date:"d M Y, h:i A" }} 
+                            {% if submission.status == 'Submitted' %}
+                                <span class="badge bg-success-subtle text-success ms-1">On Time</span>
+                            {% else %}
+                                <span class="badge bg-warning-subtle text-warning ms-1">Late</span>
+                            {% endif %}
+                        </div>
+                        {% if submission.submission_text %}
+                            <div class="mt-2">
+                                <strong>Student Notes / Link:</strong><br>
+                                <span class="text-secondary">{{ submission.submission_text }}</span>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    {% if submission.submission_file %}
+                        <div class="mb-3">
+                            <a href="{{ submission.submission_file.url }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-file-earmark-arrow-down me-1"></i>Download Student's Submitted File
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <hr>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Marks / Score Awarded</label>
+                        {{ form.marks_awarded }}
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Instructor Remarks &amp; Feedback</label>
+                        {{ form.remarks }}
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 border-top pt-3">
+                        <a href="{% url 'assignments:assignment_detail' submission.assignment.pk %}" class="btn btn-light border">Cancel</a>
+                        <button type="submit" class="btn btn-primary px-4 fw-semibold">
+                            <i class="bi bi-check-lg me-1"></i>Save Grade &amp; Feedback
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
